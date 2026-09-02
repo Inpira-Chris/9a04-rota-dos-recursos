@@ -2,134 +2,161 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rota dos Recursos — 9º Ano · 3º Bimestre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sala de Controle — 9º Ano · 3º Bimestre</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 button,[onclick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:root{
-  --blue:#4A90D9;--pink:#E84393;
-  --txt:#1a1a1a;--txt2:#555;--txt3:#888;
-  --bg:#f4f4f0;--card:#fff;--card2:#f0f0eb;
-  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
-  --info-bg:#e8f0fb;--info-txt:#1a4fa0;
-  --ok-bg:#dcfce7;--ok-txt:#15803d;--ok-border:#22c55e;
-  --err-bg:#fee2e2;--err-txt:#b91c1c;--err-border:#ef4444;
-  --warn-bg:#fef9c3;--warn-txt:#854d0e;--warn-border:#eab308;
-  --r:10px;--r2:14px;
-}
-@media(prefers-color-scheme:dark){:root{
-  --txt:#f0f0f0;--txt2:#aaa;--txt3:#777;
-  --bg:#18181b;--card:#27272a;--card2:#323236;
-  --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.22);
-  --info-bg:#1a2f50;--info-txt:#7eb3f5;
-  --ok-bg:#14321e;--ok-txt:#4ade80;
-  --err-bg:#3b1212;--err-txt:#f87171;
-  --warn-bg:#2d2000;--warn-txt:#fbbf24;
-}}
+:root{--blue:#4A90D9;--txt:#1a1a1a;--txt2:#555;--txt3:#888;--bg:#f4f4f0;--card:#fff;--card2:#f0f0eb;
+--border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);--info-bg:#e8f0fb;--info-txt:#1a4fa0;
+--ok-bg:#dcfce7;--ok-txt:#15803d;--ok-border:#22c55e;--err-bg:#fee2e2;--err-txt:#b91c1c;--err-border:#ef4444;
+--warn-bg:#fef9c3;--warn-txt:#854d0e;--warn-border:#eab308;--r:10px;--r2:14px}
+@media(prefers-color-scheme:dark){:root{--txt:#f0f0f0;--txt2:#aaa;--txt3:#777;--bg:#18181b;--card:#27272a;--card2:#323236;
+--border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.22);--info-bg:#1a2f50;--info-txt:#7eb3f5;
+--ok-bg:#14321e;--ok-txt:#4ade80;--err-bg:#3b1212;--err-txt:#f87171;--warn-bg:#2d2000;--warn-txt:#fbbf24}}
 body{font-family:'Segoe UI',Inter,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:16px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
-.wrap{max-width:820px;margin:0 auto;padding:1.5rem 1.25rem;flex:1}
+.wrap{max-width:820px;margin:0 auto;padding:1.5rem 1.25rem;flex:1;width:100%}
 .site-header{background:var(--card);border-bottom:0.5px solid var(--border);padding:1rem 1.25rem;text-align:center}
-.site-header h1{font-size:22px;font-weight:600;color:var(--txt)}
+.site-header h1{font-size:22px;font-weight:600}
 .site-header p{font-size:14px;color:var(--txt2);margin-top:3px}
 .nav{display:flex;gap:8px;margin-bottom:1.75rem;flex-wrap:wrap;justify-content:center}
-.nav-btn{padding:10px 22px;border:1px solid var(--border2);border-radius:22px;background:transparent;cursor:pointer;font-size:15px;color:var(--txt2);transition:all .2s;font-family:inherit}
+.nav-btn{padding:10px 22px;min-height:44px;border:1px solid var(--border2);border-radius:22px;background:transparent;cursor:pointer;font-size:15px;color:var(--txt2);transition:.2s;font-family:inherit}
 .nav-btn.active{background:var(--info-bg);color:var(--info-txt);border-color:transparent;font-weight:600}
-.nav-btn:hover:not(.active){background:var(--card)}
 .section{display:none}.section.active{display:block}
-h2{font-size:20px;font-weight:600;color:var(--txt);margin-bottom:1.1rem}
-h3{font-size:17px;font-weight:600;color:var(--txt);margin-bottom:.6rem;margin-top:1.4rem}
+h2{font-size:20px;font-weight:600;margin-bottom:1.1rem}
+h3{font-size:17px;font-weight:600;margin:1.4rem 0 .6rem}
 p{font-size:15px;color:var(--txt2);line-height:1.7}
 .card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r2);padding:1.5rem;margin-bottom:1.25rem}
 .card-sm{background:var(--card2);border:0.5px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:1rem}
 .steps{display:flex;flex-direction:column;gap:12px;margin-top:.9rem}
 .step{display:flex;gap:12px;align-items:flex-start}
-.step-n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.step-n{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
 .step-txt{font-size:15px;color:var(--txt2);line-height:1.6;padding-top:3px}
 .q-progress{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
 .q-dot{width:14px;height:14px;border-radius:50%;background:var(--border2);transition:.3s}
 .q-dot.cur{background:var(--blue)}.q-dot.ok{background:var(--ok-border)}.q-dot.err{background:var(--err-border)}
-.q-text{font-size:16px;color:var(--txt);line-height:1.65;margin-bottom:1.1rem;font-weight:500}
+.q-text{font-size:16px;line-height:1.65;margin-bottom:1.1rem;font-weight:500}
 .q-opts{display:grid;gap:9px}
-.q-opt{padding:12px 16px;border:1px solid var(--border2);border-radius:var(--r);cursor:pointer;font-size:15px;color:var(--txt2);background:var(--card);text-align:left;transition:.2s;font-family:inherit;line-height:1.5}
+.q-opt{padding:12px 16px;min-height:48px;border:1px solid var(--border2);border-radius:var(--r);cursor:pointer;font-size:15px;color:var(--txt2);background:var(--card);text-align:left;transition:.2s;font-family:inherit;line-height:1.5}
 .q-opt:hover{background:var(--card2);color:var(--txt)}
 .q-opt.ok{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-txt)}
 .q-opt.err{background:var(--err-bg);border-color:var(--err-border);color:var(--err-txt)}
 .q-opt.dis{cursor:default;pointer-events:none}
 .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem}
-.btn{padding:10px 20px;border:1px solid var(--border2);border-radius:var(--r);background:transparent;cursor:pointer;font-size:15px;color:var(--txt2);transition:.2s;font-family:inherit}
+.btn{padding:11px 20px;min-height:48px;border:1px solid var(--border2);border-radius:var(--r);background:transparent;cursor:pointer;font-size:15px;color:var(--txt2);transition:.2s;font-family:inherit}
 .btn:hover{background:var(--card2);color:var(--txt)}
-.btn:disabled{opacity:.38;cursor:default}
 .btn-p{background:var(--info-bg);border-color:transparent;color:var(--info-txt);font-weight:600}
-.btn-p:hover{opacity:.88}
 .q-ctr{font-size:14px;color:var(--txt3)}
 .score-box{text-align:center;padding:3rem 1rem;background:var(--card);border-radius:var(--r2);border:0.5px solid var(--border);display:none}
-.score-n{font-size:56px;font-weight:700;color:var(--txt)}
+.score-n{font-size:56px;font-weight:700}
 .score-s{font-size:15px;color:var(--txt2);margin-top:.5rem}
 .balloon-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:1.25rem;z-index:999}
 .balloon-overlay.show{display:flex}
-.balloon-box{background:var(--card);border-radius:var(--r2);padding:1.75rem 1.5rem;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border-top:5px solid var(--ok-border);animation:balloonPop .25s ease}
+.balloon-box{background:var(--card);border-radius:var(--r2);padding:1.75rem 1.5rem;max-width:430px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border-top:5px solid var(--ok-border);animation:pop .25s ease}
 .balloon-overlay.err .balloon-box{border-top-color:var(--err-border)}
-@keyframes balloonPop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
 .balloon-emoji{font-size:42px;margin-bottom:.5rem}
-.balloon-title{font-size:18px;font-weight:700;color:var(--txt);margin-bottom:.6rem}
-.balloon-msg{font-size:15px;color:var(--txt2);line-height:1.65;margin-bottom:1.4rem}
+.balloon-title{font-size:18px;font-weight:700;margin-bottom:.6rem}
+.balloon-msg{font-size:14.5px;color:var(--txt2);line-height:1.7;margin-bottom:1.4rem;text-align:left}
 .balloon-btn{width:100%;padding:13px;font-size:15px}
-footer{background:var(--card);border-top:0.5px solid var(--border);padding:1.1rem 1.25rem;text-align:center;margin-top:auto}
+footer{background:var(--card);border-top:0.5px solid var(--border);padding:1.1rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom));text-align:center;margin-top:auto}
 footer p{font-size:14px;color:var(--txt2)}
 footer a{color:var(--info-txt);text-decoration:none;font-weight:600}
-footer a:hover{text-decoration:underline}
-/* Rota SVG (estações) */
-.rota-wrap{max-width:600px;margin:0 auto;background:var(--card2);border-radius:var(--r);border:0.5px solid var(--border);padding:.75rem}
-.rota-svg{width:100%;height:auto;display:block}
-.rota-linha{stroke:var(--border2);stroke-width:2}
-.rota-no{fill:var(--card);stroke:var(--border2);stroke-width:1.6}
-.rota-no.ativo{stroke:var(--blue);stroke-width:2.4}
-.rota-label{font-size:7px;fill:var(--txt2);text-anchor:middle;font-weight:700}
-/* PRÁTICA — Rota dos Recursos */
-.rr-wrap{max-width:660px;margin:0 auto}
-.rr-hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
-.rr-chip{background:var(--card2);border:1px solid var(--border);color:var(--txt2);font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:20px}
-.rr-etapa-badge{display:inline-block;background:var(--info-bg);color:var(--info-txt);font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:4px 12px;border-radius:16px;margin-bottom:.8rem}
-.rr-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r2);padding:1.25rem;margin-bottom:1rem}
-.rr-caracteristica{font-size:16px;color:var(--txt);line-height:1.6;font-weight:500;text-align:center}
-.rr-regioes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1rem}
-.rr-regiao-btn{padding:14px 10px;border:1px solid var(--border2);border-radius:var(--r);cursor:pointer;font-size:14px;font-weight:700;background:var(--card);color:var(--txt2);transition:.2s;font-family:inherit;text-align:center}
-.rr-regiao-btn:hover:not(:disabled){background:var(--card2)}
-.rr-regiao-btn:disabled{cursor:default}
-.rr-regiao-btn.ok{background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-txt)}
-.rr-regiao-btn.err{background:var(--err-bg);border-color:var(--err-border);color:var(--err-txt)}
-.rr-progresso{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:1rem}
-.rr-progresso-col{background:var(--card2);border:0.5px solid var(--border);border-radius:var(--r);padding:.6rem .4rem;min-height:56px}
-.rr-progresso-titulo{font-size:10.5px;font-weight:800;color:var(--txt2);text-transform:uppercase;text-align:center;margin-bottom:.4rem;line-height:1.3}
-.rr-progresso-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-.rr-mini-dot{width:14px;height:14px;border-radius:50%;font-size:0}
-.rr-mini-dot.ok{background:var(--ok-border)}
-.rr-mini-dot.err{background:var(--err-border)}
-.rr-fb{margin-top:.9rem;font-size:14px;line-height:1.6;padding:12px 16px;border-radius:10px}
-.rr-fb.ok{background:var(--ok-bg);color:var(--ok-txt)}
-.rr-fb.err{background:var(--err-bg);color:var(--err-txt)}
-.rr-sintese-titulo{font-size:15.5px;font-weight:700;color:var(--txt);margin-bottom:.6rem;text-align:center}
-.rr-intro{text-align:center;padding:1.75rem 1rem;background:var(--card);border-radius:var(--r2);border:0.5px solid var(--border)}
-.rr-report{text-align:center;padding:1.75rem 1rem;background:var(--card);border-radius:var(--r2);border:0.5px solid var(--border)}
-.score-line{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt2);background:var(--card2);border-radius:8px;padding:8px 12px}
-.score-line.total{color:var(--ok-txt);background:var(--ok-bg);font-size:14px}
-.score-line .sv{margin-left:auto;font-weight:800}
+/* menu de fases */
+.fs-menu{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:1rem}
+@media(min-width:600px){.fs-menu{grid-template-columns:1fr 1fr}}
+.fs-card{position:relative;text-align:left;padding:1.15rem 1.2rem;border-radius:var(--r2);border:1.5px solid var(--border2);background:var(--card);cursor:pointer;font-family:inherit;transition:.2s;min-height:150px;display:flex;flex-direction:column}
+.fs-card:hover:not(:disabled){border-color:var(--blue);transform:translateY(-3px);box-shadow:0 8px 22px rgba(74,144,217,.18)}
+.fs-card:active:not(:disabled){transform:scale(.98)}
+.fs-card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fs-card:disabled{cursor:default;border-color:var(--ok-border);background:linear-gradient(160deg,var(--ok-bg),var(--card))}
+.fs-card-e{font-size:32px;line-height:1;margin-bottom:.5rem}
+.fs-card-n{font-size:16px;font-weight:800;color:var(--txt);margin-bottom:.25rem}
+.fs-card-d{font-size:13px;color:var(--txt2);line-height:1.55;flex:1}
+.fs-card-f{margin-top:.7rem;font-size:12px;font-weight:800;color:var(--info-txt)}
+.fs-card:disabled .fs-card-f{color:var(--ok-txt)}
+.fs-selo{position:absolute;top:10px;right:10px;background:var(--ok-border);color:#fff;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:20px}
+.fs-aviso{background:var(--info-bg);border:1px solid var(--border);border-radius:var(--r);padding:11px 13px;font-size:13px;color:var(--info-txt);line-height:1.55;margin-bottom:1rem;text-align:center}
+/* ══════════ PRÁTICA — "SALA DE CONTROLE" ══════════ */
+.sc-wrap{max-width:720px;margin:0 auto}
+.sc-hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:.9rem}
+.sc-chip{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:12.5px;font-weight:700;color:var(--txt2)}
+.sc-chip b{color:var(--txt)}
+.sc-chip.alerta{background:var(--warn-bg);color:var(--warn-txt);border-color:var(--warn-border)}
+.sc-ask{background:linear-gradient(135deg,#2a2418,#4a3d24);border-radius:var(--r2);padding:13px 16px;margin-bottom:.9rem;color:#f6efe2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sc-ask-l{display:block;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#e0c48a;margin-bottom:5px}
+.sc-ask-q{display:block;font-size:15.5px;font-weight:700;line-height:1.5}
+.sc-ask-q b{color:#fff}
+.sc-ask-s{display:block;font-size:12.5px;color:#cfc0a6;margin-top:6px;font-weight:500;line-height:1.6}
+.sc-ask-s b{color:#fff}
+.sc-box{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:10px;margin-bottom:.8rem}
+.sc-rede{display:block;width:100%;height:auto;border-radius:6px;touch-action:manipulation}
+.sc-leg{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:9px}
+.sc-lg{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--txt2);background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:3px 8px;font-weight:700}
+.sc-lg i{width:10px;height:10px;border-radius:3px;display:block;flex-shrink:0}
+.sc-barra{display:flex;gap:8px}
+.sc-btn{flex:1;padding:13px 8px;font-size:14.5px;font-weight:800;border-radius:var(--r);border:1.5px solid var(--border2);background:var(--card2);color:var(--txt);cursor:pointer;font-family:inherit;min-height:52px}
+.sc-btn:hover:not(:disabled){background:var(--info-bg);border-color:var(--blue)}
+.sc-btn:disabled{opacity:.35;cursor:default}
+.sc-btn.pri{flex:2;background:linear-gradient(135deg,#e8a020,#c07a10);color:#231400;border:none}
+.sc-fb{margin-top:1rem;border-radius:var(--r2);padding:1.1rem 1.2rem;border:1.5px solid;animation:pop .22s ease}
+.sc-fb.ok{background:var(--ok-bg);border-color:var(--ok-border)}
+.sc-fb.err{background:var(--err-bg);border-color:var(--err-border)}
+.sc-fb-t{font-size:16px;font-weight:900;margin-bottom:.5rem}
+.sc-fb.ok .sc-fb-t{color:var(--ok-txt)}.sc-fb.err .sc-fb-t{color:var(--err-txt)}
+.sc-fb-l{font-size:14px;color:var(--txt2);line-height:1.65;margin-bottom:.5rem}
+.sc-fb-l b{color:var(--txt)}
+.sc-fb-btn{width:100%;margin-top:.8rem;padding:13px;font-size:15px;font-weight:800;border:none;border-radius:var(--r);background:var(--blue);color:#fff;cursor:pointer;font-family:inherit;min-height:50px;animation:pulseBtn 1.5s ease-in-out infinite}
+@keyframes pulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(74,144,217,.5)}50%{box-shadow:0 0 0 9px rgba(74,144,217,0)}}
+@media(prefers-reduced-motion:reduce){.sc-fb-btn{animation:none}.sc-fb{animation:none}}
+.sc-rel{text-align:center;padding:2rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)}
+.sc-rel-n{font-size:46px;font-weight:900;color:var(--blue);line-height:1}
+
+    /* ══════ CABEÇALHO PEDAGÓGICO DA AULA (padrão para todas as atividades) ══════ */
+    .aula-cab{background:linear-gradient(135deg,#1f4a34,#2f6b4a);border-radius:var(--r2);padding:16px 18px;margin-bottom:1.1rem;color:#eef7f1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+    .aula-cab-n{display:inline-block;background:rgba(255,255,255,.20);border-radius:20px;padding:4px 13px;font-size:11px;font-weight:900;letter-spacing:.13em;margin-bottom:9px}
+    .aula-cab-t{display:block;font-size:20px;font-weight:900;line-height:1.3;margin-bottom:4px}
+    .aula-cab-s{display:block;font-size:13px;color:#bfe0cd;font-weight:600;line-height:1.5}
+    .aula-obj{background:rgba(255,255,255,.13);border-left:4px solid #8fd6ad;border-radius:9px;padding:12px 14px;margin-top:12px}
+    .aula-obj-t{display:block;font-size:11px;font-weight:900;letter-spacing:.11em;color:#a9e2c2;margin-bottom:6px}
+    .aula-obj p{margin:0 0 7px;font-size:13.8px;line-height:1.65;color:#eef7f1}
+    .aula-obj p:last-child{margin-bottom:0}
+    .aula-obj b{color:#fff}
+    .aula-ficha{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+    @media(min-width:640px){.aula-ficha{grid-template-columns:1fr 1fr}}
+    .aula-ficha-l{background:rgba(0,0,0,.16);border-radius:8px;padding:9px 11px}
+    .aula-ficha-l i{display:block;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.1em;color:#9fd8ba;margin-bottom:3px}
+    .aula-ficha-l span{display:block;font-size:12.3px;line-height:1.5;color:#e6f4ec}
+    .aula-ficha-l.larga{grid-column:1/-1}
+    @media(prefers-reduced-motion:reduce){.aula-cab{transition:none}}
+
+    /* ══════ BARRA DE ÁUDIO (AUDIOLIVRO) ══════ */
+    .farme-audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card2);border:0.5px solid var(--border);border-radius:var(--r2);padding:.75rem 1rem;margin-bottom:1.1rem}
+    .farme-audio-play{padding:11px 18px;border:0;border-radius:24px;background:#eef7f1;color:#1f4a34;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.15) inset,0 2px 6px rgba(0,0,0,.12);transition:.15s;font-family:inherit}
+    .farme-audio-play:hover{transform:translateY(-1px)}
+    .farme-audio-play.pulsa{animation:farmePulsa 1.8s ease-in-out infinite}
+    @keyframes farmePulsa{0%,100%{box-shadow:0 1px 0 rgba(0,0,0,.15) inset,0 2px 6px rgba(0,0,0,.12),0 0 0 0 rgba(34,197,94,.45)}50%{box-shadow:0 1px 0 rgba(0,0,0,.15) inset,0 2px 6px rgba(0,0,0,.12),0 0 0 8px rgba(34,197,94,0)}}
+    .farme-audio-sec{padding:9px 14px;border:1px solid var(--border2);border-radius:20px;background:transparent;color:var(--txt2);font-size:13px;cursor:pointer;font-family:inherit;transition:.15s}
+    .farme-audio-sec:hover{background:var(--card)}
+    .farme-audio-onda{display:none;align-items:center;gap:3px;height:18px}
+    .farme-audio-onda span{width:3px;background:var(--info-txt);border-radius:2px;animation:farmeOnda 1s ease-in-out infinite}
+    .farme-audio-onda span:nth-child(2){animation-delay:.2s}
+    .farme-audio-onda span:nth-child(3){animation-delay:.4s}
+    @keyframes farmeOnda{0%,100%{height:5px}50%{height:18px}}
+    .farme-audio-status{font-size:12.5px;color:var(--txt3)}
+    .farme-audio-vozwrap{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--txt2)}
+    .farme-audio-vozwrap select{font-size:12.5px;padding:5px 8px;border-radius:8px;border:1px solid var(--border2);background:var(--card);color:var(--txt);font-family:inherit;max-width:180px}
+    @media(prefers-reduced-motion:reduce){.farme-audio-play.pulsa{animation:none}.farme-audio-onda span{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="site-header">
-  <div style="display:flex;align-items:center;justify-content:center;gap:12px">
-    <h1>🛤️ Rota dos Recursos</h1>
-  </div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:12px"><h1>🛢️ Sala de Controle</h1></div>
   <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px">
     <p style="margin:0">Geografia — 9º Ano &nbsp;|&nbsp; 3º Bimestre &nbsp;|&nbsp; Aulas 7 a 8</p>
-    <button id="sfx-btn" onclick="toggleSfx()" title="Ativar/desativar sons"
-      style="background:var(--info-bg);border:1px solid var(--border);cursor:pointer;
-             width:30px;height:30px;border-radius:50%;display:flex;align-items:center;
-             justify-content:center;font-size:14px;color:var(--info-txt);flex-shrink:0;
-             transition:.2s">🔊</button>
+    <button id="sfx-btn" onclick="toggleSfx()" title="Ativar/desativar sons" aria-label="Ativar ou desativar sons"
+      style="background:var(--info-bg);border:1px solid var(--border);cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--info-txt);flex-shrink:0">🔊</button>
   </div>
 </header>
 
@@ -137,58 +164,87 @@ footer a:hover{text-decoration:underline}
   <div class="nav">
     <button class="nav-btn active" onclick="show('tutorial')">📖 Tutorial</button>
     <button class="nav-btn" onclick="show('quiz')">🧠 Quiz</button>
-    <button class="nav-btn" onclick="show('pratica')">🛤️ Prática</button>
+    <button class="nav-btn" onclick="show('pratica')">🛢️ Prática</button>
   </div>
 
-  <!-- ══════════════════════ TUTORIAL ══════════════════════ -->
   <div id="tutorial" class="section active">
-    <h2>Recursos naturais e estratégias econômicas: Oriente Médio, Ásia Central, Sul da Ásia e Europa</h2>
-
-    <div class="card">
-      <p>Cada região da Ásia e da Europa desenvolveu uma relação própria com seus recursos naturais e com as estratégias econômicas construídas a partir deles. Vamos percorrer quatro paradas dessa rota.</p>
-      <div class="rota-wrap" style="margin-top:1rem">
-        <svg class="rota-svg" viewBox="0 0 420 90" id="tutorialRota"></svg>
+    <div class="aula-cab">
+      <span class="aula-cab-n">GEOGRAFIA · 9º ANO · 3º BIMESTRE · AULAS 7 E 8</span>
+      <span class="aula-cab-t">Recursos naturais, rotas de energia e desafios ambientais</span>
+      <span class="aula-cab-s">O uso do solo no Oriente Médio, Sul e Ásia Central a partir dos recursos e das rotas de energia, e os impactos ambientais da exploração de recursos naturais na Europa.</span>
+      <div class="aula-obj">
+        <span class="aula-obj-t">🎯 O QUE VAMOS APRENDER NESTA AULA</span>
+        <p><b>Objetivo:</b> relacionar características naturais, uso do solo e aspectos socioeconômicos no Oriente Médio, Sul e Ásia Central; avaliar as potencialidades e os desafios da exploração de recursos naturais na Europa, identificando seus impactos ambientais.</p>
+        <p><b>Conceito abordado:</b> ter o recurso natural não basta — é preciso conseguir transportá-lo até quem compra, e o mapa mundial da energia passa por um punhado de <b>pontos de estrangulamento</b> (Ormuz, Suez, Malaca, Bósforo), passagens estreitas que dão poder estratégico a quem as controla. A dependência de energia importada também é vulnerabilidade: por isso países europeus investem em fontes renováveis e diversificação para reduzir os impactos socioambientais da exploração de recursos.</p>
+      </div>
+      <div class="aula-ficha">
+        <div class="aula-ficha-l larga"><i>HABILIDADE — AULA 7</i><span><b>EF09GE17, EF09GE07</b> — Relacionar as características físico-naturais e as formas de ocupação e uso da terra em diferentes regiões da Europa, da Ásia e da Oceania, considerando a interação entre os elementos naturais e as atividades humanas.</span></div>
+        <div class="aula-ficha-l larga"><i>APRENDIZAGEM ESSENCIAL — AULA 7</i><span><b>AE5</b> — Relacionar as características físico-naturais e as formas de ocupação e uso da terra em diferentes regiões da Europa, da Ásia e da Oceania, considerando a interação entre os elementos naturais e as atividades humanas.</span></div>
+        <div class="aula-ficha-l larga"><i>HABILIDADE — AULA 8</i><span><b>EF09GE18</b> — Analisar as cadeias industriais e de inovação e o uso de recursos naturais e fontes de energia em países da Europa, da Ásia e da Oceania, considerando os domínios morfoclimáticos, os impactos socioambientais e sua representação cartográfica.</span></div>
+        <div class="aula-ficha-l larga"><i>APRENDIZAGEM ESSENCIAL — AULA 8</i><span><b>AE6</b> — Analisar as cadeias industriais e de inovação e o uso de recursos naturais e fontes de energia em países da Europa, da Ásia e da Oceania, considerando os domínios morfoclimáticos, os impactos socioambientais e sua representação cartográfica.</span></div>
+        <div class="aula-ficha-l"><i>CONTEÚDO DAS AULAS 7 E 8</i><span>Aula 7 — Aspectos físicos e recursos naturais do continente asiático; dinâmicas humanas, econômicas e socioambientais. Aula 8 — Exploração de recursos naturais: usos e desafios ambientais na Europa.</span></div>
+        <div class="aula-ficha-l"><i>OBJETIVOS DA APRENDIZAGEM</i><span>Aula 7 — Relacionar características naturais, uso do solo e aspectos socioeconômicos no Oriente Médio, Sul e Ásia Central. Aula 8 — Avaliar potencialidades e desafios da exploração de recursos naturais na Europa; identificar seus impactos ambientais.</span></div>
+        <div class="aula-ficha-l"><i>COMPETÊNCIA SOCIOEMOCIONAL</i><span>Organização, foco e responsabilidade.</span></div>
+        <div class="aula-ficha-l"><i>PLANO DE AULA</i><span>3º Bimestre — PEI 2026 · Prof. Me. Christopher De Andrade Cardoso · EE Prefeito Edison Bastos Gasparini</span></div>
       </div>
     </div>
 
-    <h3>🛢️ Oriente Médio</h3>
+    <div class="farme-audio" id="farmeAudio">
+      <button class="farme-audio-play pulsa" id="btnLer" onclick="FarmeKit.lerTutorial()">🔊 Clique aqui para ouvir o texto</button>
+      <button class="farme-audio-sec" id="btnPausar" style="display:none" onclick="FarmeKit.pausarTutorial()">⏸️ Pausar</button>
+      <button class="farme-audio-sec" id="btnParar" style="display:none" onclick="FarmeKit.pararTutorial()">⏹️ Parar</button>
+      <span class="farme-audio-onda" id="audioOnda"><span></span><span></span><span></span></span>
+      <span class="farme-audio-status" id="audioStatus"></span>
+      <div class="farme-audio-vozwrap">
+        <label for="vozSelect">🗣️ Voz:</label>
+        <select id="vozSelect"></select>
+      </div>
+    </div>
+
+    <h2>Recursos, rotas e pontos de estrangulamento</h2>
     <div class="card">
-      <p>A economia da região tem forte <strong style="color:var(--txt)">dependência da extração e exportação de petróleo</strong>. Nas últimas décadas, porém, países como os Emirados Árabes Unidos vêm buscando <strong style="color:var(--txt)">diversificar a economia com turismo, tecnologia e serviços financeiros</strong> — o caso de Dubai é um dos exemplos mais conhecidos dessa estratégia.</p>
+      <p>Ter o recurso não basta: é preciso <strong style="color:var(--txt)">conseguir levá-lo até quem compra</strong>. E o mapa mundial do transporte de energia passa por um punhado de passagens estreitas — os <strong style="color:var(--txt)">pontos de estrangulamento</strong>. Quem controla essas passagens tem poder muito além do seu tamanho.</p>
     </div>
 
-    <h3>⛏️ Ásia Central</h3>
+    <h3>🔒 Os estrangulamentos que movem o mundo</h3>
     <div class="card">
-      <p>A região é rica em <strong style="color:var(--txt)">minérios e recursos energéticos</strong>, com forte atividade de mineração. Além disso, ocupa uma posição estratégica na <strong style="color:var(--txt)">Nova Rota da Seda</strong>, projeto chinês de infraestrutura que busca conectar a Ásia à Europa por terra e mar.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n" style="background:#6b5a3a;color:#fff">🇮🇷</div><div class="step-txt"><strong style="color:var(--txt)">Estreito de Ormuz</strong> — a saída do Golfo Pérsico. Por ali passa uma fatia enorme de todo o petróleo transportado por mar no mundo. Qualquer tensão na região faz o preço do barril subir no planeta inteiro.</div></div>
+        <div class="step"><div class="step-n" style="background:#6b5a3a;color:#fff">🇪🇬</div><div class="step-txt"><strong style="color:var(--txt)">Canal de Suez</strong> — atalho entre o Mediterrâneo e o Índico. Em 2021, um único navio encalhado bloqueou o canal por seis dias e travou uma parte enorme do comércio mundial. Sem ele, é preciso contornar a África.</div></div>
+        <div class="step"><div class="step-n" style="background:#6b5a3a;color:#fff">🇸🇬</div><div class="step-txt"><strong style="color:var(--txt)">Estreito de Malaca</strong> — porta de entrada do Leste Asiático, com Cingapura na saída. A China chama sua dependência dele de <strong style="color:var(--txt)">"dilema de Malaca"</strong>: quase todo o petróleo que ela importa passa por ali.</div></div>
+        <div class="step"><div class="step-n" style="background:#6b5a3a;color:#fff">🇹🇷</div><div class="step-txt"><strong style="color:var(--txt)">Estreito de Bósforo</strong> — a única saída do mar Negro, controlada pela Turquia. Faz do país uma peça-chave no corredor sul de gás para a Europa.</div></div>
+      </div>
     </div>
 
-    <h3>🌾 Sul da Ásia</h3>
+    <h3>🛢️ Quem tem o quê</h3>
     <div class="card">
-      <p>Na Índia e em países vizinhos, a agricultura depende fortemente do <strong style="color:var(--txt)">regime de monções</strong>, que define os períodos de chuva e seca. Ao mesmo tempo, a Índia se tornou um importante <strong style="color:var(--txt)">polo de tecnologia da informação (TI)</strong>, com grandes centros de serviços digitais.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n" style="background:#c8a04a;color:#fff">🏜️</div><div class="step-txt"><strong style="color:var(--txt)">Oriente Médio</strong> — as maiores reservas de petróleo do planeta. Vários países vivem quase só disso, e por isso investem em <strong style="color:var(--txt)">diversificação</strong>: Dubai apostou em turismo, aviação e serviços financeiros para não depender só do barril.</div></div>
+        <div class="step"><div class="step-n" style="background:#8a7a52;color:#fff">🛤️</div><div class="step-txt"><strong style="color:var(--txt)">Ásia Central</strong> — petróleo, gás e minérios, no meio do continente e sem saída para o mar. É o coração da <strong style="color:var(--txt)">Nova Rota da Seda</strong>, o maior programa de infraestrutura já lançado por um país: ferrovias, dutos e portos ligando a China à Europa.</div></div>
+        <div class="step"><div class="step-n" style="background:#d98a5c;color:#fff">🌧️</div><div class="step-txt"><strong style="color:var(--txt)">Sul da Ásia</strong> — a Índia depende das monções para a agricultura e importa a maior parte do petróleo que consome. Ao mesmo tempo, virou um dos maiores polos mundiais de tecnologia da informação.</div></div>
+        <div class="step"><div class="step-n" style="background:#3f7fa8;color:#fff">🌊</div><div class="step-txt"><strong style="color:var(--txt)">Europa</strong> — o <strong style="color:var(--txt)">Mar do Norte</strong> é sua principal fonte própria de petróleo e gás, explorada por Noruega e Reino Unido. É pouco para o que o continente consome, e daí a dependência de importações.</div></div>
+        <div class="step"><div class="step-n" style="background:#9fc9e8;color:#333">🧊</div><div class="step-txt"><strong style="color:var(--txt)">Ártico</strong> — com o degelo, novas reservas e novas rotas ficaram acessíveis. Rússia, Canadá, Estados Unidos, Noruega e Dinamarca (pela Groenlândia) disputam áreas do fundo marinho. É o raro caso em que a mudança climática <em>abre</em> uma fronteira — e cria um conflito novo.</div></div>
+      </div>
     </div>
 
-    <h3>🌊 Europa</h3>
+    <h3>⚡ A transição energética europeia</h3>
     <div class="card">
-      <p>O <strong style="color:var(--txt)">Mar do Norte</strong> é uma importante fonte de petróleo e gás natural para países europeus. A região também vive uma disputa geopolítica pelo <strong style="color:var(--txt)">Ártico e pela Groenlândia</strong>, ricos em recursos minerais e rotas marítimas. Ao mesmo tempo, a Europa lidera uma <strong style="color:var(--txt)">transição energética</strong>, com destaque para a energia eólica na Dinamarca e a energia solar na Espanha.</p>
+      <p>Depender de energia importada é vulnerabilidade estratégica, e não só uma questão de preço. É por isso que a Europa acelerou a substituição de fósseis por renováveis: a <strong style="color:var(--txt)">Dinamarca</strong> se tornou referência em energia eólica, a <strong style="color:var(--txt)">Espanha</strong> em solar, e a <strong style="color:var(--txt)">Noruega</strong> gera quase toda a sua eletricidade com hidrelétricas.</p>
+      <div class="card-sm" style="border-left:4px solid var(--info-txt);margin-top:1rem;margin-bottom:0">
+        <strong style="color:var(--txt);font-size:14px">🛢️ Na Prática:</strong>
+        <span style="font-size:14px;color:var(--txt2)"> você comanda a sala de controle. Cada ordem pede que um recurso chegue da origem ao destino, e às vezes um estrangulamento aparece <strong style="color:var(--txt)">bloqueado</strong>. Abra as válvulas da rota — e repare: o número de válvulas disponíveis é sempre <strong style="color:var(--txt)">exatamente o da rota mais curta</strong>, então não há espaço para desvio inútil.</span>
+      </div>
     </div>
 
-    <div class="card-sm" style="border-left:4px solid var(--info-txt)">
-      <strong style="color:var(--txt);font-size:14px">🎯 Na Prática:</strong>
-      <span style="font-size:14px;color:var(--txt2)"> primeiro você associa 8 características a cada uma das 4 regiões. Depois, responde uma pergunta de síntese sobre a estratégia econômica de cada região.</span>
-    </div>
-
-    <div style="text-align:center;margin-top:1.5rem;margin-bottom:.5rem">
-      <button class="btn btn-p" style="font-size:16px;padding:13px 32px" onclick="show('quiz')">Ir para o Quiz →</button>
-    </div>
+    <div style="text-align:center;margin-top:1.5rem"><button class="btn btn-p" style="font-size:16px;padding:13px 32px" onclick="show('quiz')">Ir para o Quiz →</button></div>
   </div>
 
-  <!-- ══════════════════════ QUIZ ══════════════════════ -->
   <div id="quiz" class="section">
     <h2>Teste seus conhecimentos</h2>
     <div class="q-progress" id="qprog"></div>
     <div id="qcontent"></div>
     <div class="score-box" id="scorebox">
-      <div class="score-n" id="scoren"></div>
-      <div class="score-s" id="scores"></div>
+      <div class="score-n" id="scoren"></div><div class="score-s" id="scores"></div>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:1.75rem">
         <button class="btn" onclick="restartQ()">Tentar novamente</button>
         <button class="btn btn-p" onclick="show('pratica')">Ir para a Prática →</button>
@@ -196,16 +252,13 @@ footer a:hover{text-decoration:underline}
     </div>
   </div>
 
-  <!-- ══════════════════════ PRÁTICA — ROTA DOS RECURSOS ══════════════════════ -->
   <div id="pratica" class="section">
-    <h2>🛤️ Rota dos Recursos</h2>
-    <div class="rr-wrap" id="rrWrapOuter"></div>
+    <h2>🛢️ Sala de Controle</h2>
+    <div class="sc-wrap" id="scWrapOuter"></div>
   </div>
 </div>
 
-<footer>
-  <p>Prof. Me. Christopher De Andrade Cardoso &nbsp;|&nbsp; <a href="https://inspira.prof/" target="_blank">inspira.prof</a></p>
-</footer>
+<footer><p>Prof. Me. Christopher De Andrade Cardoso &nbsp;|&nbsp; <a href="https://inspira.prof/" target="_blank" rel="noopener">inspira.prof</a></p></footer>
 
 <div class="balloon-overlay" id="balloonOverlay">
   <div class="balloon-box">
@@ -217,614 +270,544 @@ footer a:hover{text-decoration:underline}
 </div>
 
 <script>
-// ══════════════════════════════════════════════════════════════
-// GUARDA ANTI-CLIQUE-RÁPIDO — FARME AURA v11
-// Impede que o aluno atravesse a atividade toda apertando rápido.
-// ══════════════════════════════════════════════════════════════
-const FARME_GUARDA = {
-  travado: false,
-  ultimoEm: 0,
-  MIN_MS: 400,     // intervalo mínimo entre duas respostas
-  DESTRAVA_MS: 900 // quanto tempo o feedback fica na tela
-};
-function farmePodeResponder(){
-  const agora = Date.now();
-  if(FARME_GUARDA.travado) return false;
-  if(agora - FARME_GUARDA.ultimoEm < FARME_GUARDA.MIN_MS) return false;
-  FARME_GUARDA.travado = true;
-  FARME_GUARDA.ultimoEm = agora;
-  return true;
-}
-function farmeLiberar(){
-  setTimeout(() => { FARME_GUARDA.travado = false; }, FARME_GUARDA.DESTRAVA_MS);
-}
-function farmeDesabilitarBotoes(seletor){
-  document.querySelectorAll(seletor || '.alternativa, .opcao, .btn-resposta')
-    .forEach(b => {
-      b.disabled = true;
-      b.style.pointerEvents = 'none';
-      b.style.opacity = '.65';
-    });
-}
+/* ═══════════════════════════════════════════════════════════════════════
+   KIT FARME AURA v2 — audiolivro com seletor de voz (bloco padrão)
+   Aqui só usamos o módulo de áudio (lerTutorial/pausarTutorial/pararTutorial
+   + seletor de voz). A guarda anti-clique e o placar desta atividade
+   continuam no sistema próprio dela, já validados — não foram alterados.
+   ═══════════════════════════════════════════════════════════════════════ */
+const FarmeKit = (function(){
+  const dentroDoFarme = window.parent && window.parent !== window;
+  const st = { vozPreferida:null };
 
+  let lendo = false, pausado = false;
+  const CHAVE_VOZ_LOCAL = 'farmeVozEscolhida';
+  function vozLocalSalva(){ try{ return localStorage.getItem(CHAVE_VOZ_LOCAL); }catch(e){ return null; } }
+  function salvarVozLocal(nome){ try{ localStorage.setItem(CHAVE_VOZ_LOCAL, nome); }catch(e){} }
+
+  window.addEventListener('message', e => {
+    const d = e.data;
+    if(d && d.tipo === 'FARME_CONFIG' && d.voz && !vozLocalSalva()) st.vozPreferida = d.voz;
+  });
+
+  function textoTutorial(){
+    const sec = document.getElementById('tutorial');
+    if(!sec) return '';
+    const copia = sec.cloneNode(true);
+    copia.querySelectorAll('.aula-cab, .farme-audio, button, svg, script').forEach(el=>el.remove());
+    return (copia.innerText || '').replace(/\s+/g,' ').trim();
+  }
+
+  function escolherVoz(){
+    const vozes = window.speechSynthesis.getVoices();
+    if(st.vozPreferida){
+      const v = vozes.find(x => x.name === st.vozPreferida);
+      if(v) return v;
+    }
+    return vozes.find(v => /pt[-_]?br/i.test(v.lang)) || vozes.find(v => /^pt/i.test(v.lang)) || null;
+  }
+
+  function popularSeletorVoz(){
+    const sel = document.getElementById('vozSelect');
+    if(!sel || !window.speechSynthesis) return;
+    const vozes = window.speechSynthesis.getVoices();
+    if(!vozes.length) return;
+    const pt = vozes.filter(v => /^pt/i.test(v.lang));
+    const lista = (pt.length ? pt : vozes).slice().sort((a,b)=>a.name.localeCompare(b.name));
+    const salva = vozLocalSalva();
+    sel.innerHTML = lista.map(v =>
+      `<option value="${v.name.replace(/"/g,'&quot;')}">${v.name.replace(/^(Microsoft|Google)\s*/,'')} (${v.lang})</option>`
+    ).join('');
+    if(salva && lista.some(v => v.name===salva)){
+      sel.value = salva; st.vozPreferida = salva;
+    } else if(lista[0] && !st.vozPreferida){
+      st.vozPreferida = lista[0].name;
+    }
+    sel.onchange = () => {
+      st.vozPreferida = sel.value;
+      salvarVozLocal(sel.value);
+      if(lendo) lerTutorial();
+    };
+  }
+  if(window.speechSynthesis){
+    popularSeletorVoz();
+    window.speechSynthesis.onvoiceschanged = popularSeletorVoz;
+  }
+
+  function lerTutorial(){
+    if(!window.speechSynthesis){ statusAudio('Seu navegador não tem vozes disponíveis.'); return; }
+    if(pausado){ window.speechSynthesis.resume(); pausado=false; marcar(true); return; }
+    window.speechSynthesis.cancel();
+    const texto = textoTutorial();
+    if(!texto){ statusAudio('Nada para ler aqui.'); return; }
+    const frases = texto.match(/[^.!?]+[.!?]+|\s*[^.!?]+$/g) || [texto];
+    const voz = escolherVoz();
+    frases.forEach((f,i)=>{
+      const u = new SpeechSynthesisUtterance(f.trim());
+      u.lang='pt-BR'; u.rate=0.98;
+      if(voz) u.voice = voz;
+      if(i===frases.length-1) u.onend = ()=>{ lendo=false; pausado=false; marcar(false); };
+      window.speechSynthesis.speak(u);
+    });
+    lendo = true; marcar(true);
+  }
+  function pausarTutorial(){ if(!lendo) return; window.speechSynthesis.pause(); pausado=true; lendo=false; marcar(false,true); }
+  function pararTutorial(){ if(window.speechSynthesis) window.speechSynthesis.cancel(); lendo=false; pausado=false; marcar(false); }
+
+  function marcar(estaLendo, estaPausado){
+    const q = id => document.getElementById(id);
+    if(q('btnLer')){
+      q('btnLer').style.display = estaLendo?'none':'';
+      q('btnLer').classList.toggle('pulsa', !estaLendo);
+      q('btnLer').textContent = estaPausado ? '▶️ Continuar ouvindo' : '🔊 Clique aqui para ouvir o texto';
+    }
+    if(q('btnPausar')) q('btnPausar').style.display = estaLendo?'':'none';
+    if(q('btnParar'))  q('btnParar').style.display  = (estaLendo||estaPausado)?'':'none';
+    if(q('audioOnda')) q('audioOnda').style.display = estaLendo?'inline-flex':'none';
+    statusAudio(estaLendo?'Lendo em voz alta…':(estaPausado?'Pausado':''));
+  }
+  function statusAudio(t){ const e=document.getElementById('audioStatus'); if(e) e.textContent=t; }
+
+  window.addEventListener('beforeunload', pararTutorial);
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pararTutorial(); });
+
+  /* O ping de "FARME_ATIVIDADE_PRONTA" já é enviado pelo bloco de
+     integração com o iframe no fim do arquivo — não duplicar aqui. */
+  return { st, lerTutorial, pausarTutorial, pararTutorial, dentroDoFarme };
+})();
+/* ════════════════════ FIM DO KIT FARME AURA v2 (áudio) ════════════════════ */
+
+// ══════════ GUARDA ANTI-CLIQUE-RÁPIDO — FARME AURA v11 ══════════
+const FARME_GUARDA={travado:false,ultimoEm:0,MIN_MS:400,DESTRAVA_MS:900};
+function farmePodeResponder(){
+  const a=Date.now();
+  if(FARME_GUARDA.travado) return false;
+  if(a-FARME_GUARDA.ultimoEm<FARME_GUARDA.MIN_MS) return false;
+  FARME_GUARDA.travado=true; FARME_GUARDA.ultimoEm=a; return true;
+}
+function farmeLiberar(){ setTimeout(()=>{FARME_GUARDA.travado=false;},FARME_GUARDA.DESTRAVA_MS); }
+function farmeDesabilitarBotoes(s){
+  document.querySelectorAll(s||'.alternativa, .opcao, .btn-resposta').forEach(b=>{b.disabled=true;b.style.pointerEvents='none';b.style.opacity='.65';});
+}
 function show(id){
+  if(id!=='tutorial') FarmeKit.pararTutorial();
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  const map={tutorial:'Tutorial',quiz:'Quiz',pratica:'Prática'};
-  document.querySelectorAll('.nav-btn').forEach(b=>{if(b.textContent.includes(map[id]))b.classList.add('active');});
+  const m={tutorial:'Tutorial',quiz:'Quiz',pratica:'Prática'};
+  document.querySelectorAll('.nav-btn').forEach(b=>{if(b.textContent.includes(m[id]))b.classList.add('active');});
 }
-
-/* ═══════════════════════ SFX ═══════════════════════ */
-let sfxMuted=false;
-let _actx=null;
-function _getActx(){
-  if(!_actx){ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; _actx=new AC(); }
-  if(_actx.state==='suspended') _actx.resume();
-  return _actx;
+let sfxMuted=false,_actx=null;
+function _getActx(){ if(!_actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;_actx=new AC();} if(_actx.state==='suspended')_actx.resume(); return _actx; }
+function beep(f,d,t,v,dl){
+  if(sfxMuted)return; const c=_getActx(); if(!c)return;
+  t=t||'square';v=v||0.12;dl=dl||0;
+  const t0=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();
+  o.type=t;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(v,t0+0.01);g.gain.exponentialRampToValueAtTime(0.001,t0+d);
+  o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+d+0.03);
 }
-function beep(freq,dur,type,vol,delay){
-  if(sfxMuted) return;
-  const ctx=_getActx(); if(!ctx) return;
-  type=type||'square';vol=vol||0.12;delay=delay||0;
-  const t0=ctx.currentTime+delay;
-  const osc=ctx.createOscillator(); const gain=ctx.createGain();
-  osc.type=type; osc.frequency.setValueAtTime(freq,t0);
-  gain.gain.setValueAtTime(0,t0);
-  gain.gain.linearRampToValueAtTime(vol,t0+0.01);
-  gain.gain.exponentialRampToValueAtTime(0.001,t0+dur);
-  osc.connect(gain).connect(ctx.destination);
-  osc.start(t0); osc.stop(t0+dur+0.03);
-}
-function sfxClick(){ beep(500,0.05,'square',0.08); }
-function sfxCorrect(){ beep(880,0.09,'square',0.12); beep(1320,0.12,'square',0.10,0.08); }
-function sfxWrong(){ beep(180,0.18,'sawtooth',0.13); }
-function sfxWin(){ beep(523,0.1,'square',0.12); beep(659,0.1,'square',0.12,0.1); beep(784,0.1,'square',0.12,0.2); beep(1046,0.25,'square',0.14,0.3); }
-function toggleSfx(){
-  sfxMuted=!sfxMuted;
-  const btn=document.getElementById('sfx-btn');
-  if(btn) btn.textContent=sfxMuted?'🔇':'🔊';
-  if(!sfxMuted) beep(700,0.06,'square',0.1);
-}
-
-function shuffleArray(arr){
-  const a=arr.slice();
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  return a;
-}
-
-/* ═══════════════════════ Rota SVG (estações decorativas) ═══════════════════════ */
-const ESTACOES_ROTA=[
-  {id:'orientemedio', nome:'Oriente Médio', x:45},
-  {id:'asiacentral', nome:'Ásia Central', x:160},
-  {id:'suldaasia', nome:'Sul da Ásia', x:275},
-  {id:'europa', nome:'Europa', x:390}
-];
-function renderRota(svgId, ativoId){
-  const svg = document.getElementById(svgId);
-  if(!svg) return;
-  const y=40;
-  let linha = `<line class="rota-linha" x1="${ESTACOES_ROTA[0].x}" y1="${y}" x2="${ESTACOES_ROTA[ESTACOES_ROTA.length-1].x}" y2="${y}"></line>`;
-  let nos = ESTACOES_ROTA.map(e=>{
-    const ativo = ativoId && e.id===ativoId;
-    return `<circle class="rota-no${ativo?' ativo':''}" cx="${e.x}" cy="${y}" r="8"></circle>
-      <text class="rota-label" x="${e.x}" y="${y+22}">${e.nome}</text>`;
-  }).join('');
-  svg.innerHTML = linha + nos;
-}
-
-/* ═══════════════════════ QUIZ — Aulas 7 e 8 (9º ano) ═══════════════════════ */
+function sfxClick(){beep(500,0.05,'square',0.08);}
+function sfxCorrect(){beep(880,0.09,'square',0.12);beep(1320,0.12,'square',0.10,0.08);}
+function sfxWrong(){beep(180,0.18,'sawtooth',0.13);}
+function sfxWin(){beep(523,0.1,'square',0.12);beep(659,0.1,'square',0.12,0.1);beep(784,0.1,'square',0.12,0.2);beep(1046,0.25,'square',0.14,0.3);}
+function sfxBarra(){beep(420,0.05,'square',0.08);beep(620,0.05,'square',0.06,0.04);}
+function toggleSfx(){sfxMuted=!sfxMuted;const b=document.getElementById('sfx-btn');if(b)b.textContent=sfxMuted?'🔇':'🔊';if(!sfxMuted)beep(700,0.06,'square',0.1);}
+function sfxAbre(){beep(600,0.05,'square',0.08);beep(820,0.05,'square',0.05,0.04);}
+function sfxFecha(){beep(300,0.05,'square',0.06);}
+function sfxBloqSc(){beep(110,0.09,'sawtooth',0.07);}
+function shuffleArray(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+/* ═══════════════════════ QUIZ ═══════════════════════ */
 const QRAW=[
-  {
-    visual:'',
-    q:'A economia do Oriente Médio tem forte dependência de qual recurso?',
-    opts:['Carvão mineral','Petróleo','Madeira','Pesca'],
-    ci:1,
-    fb:'A economia do Oriente Médio tem forte dependência da extração e exportação de petróleo.'
-  },{
-    visual:'',
-    q:'Como Dubai vem diversificando sua economia além do petróleo?',
-    opts:['Investindo em turismo, tecnologia e finanças','Proibindo qualquer atividade econômica externa','Dependendo exclusivamente da agricultura','Fechando suas fronteiras ao comércio'],
-    ci:0,
-    fb:'Dubai é um exemplo de diversificação econômica via turismo, tecnologia e serviços financeiros.'
-  },{
-    visual:'',
-    q:'Qual é a principal riqueza mineral associada à Ásia Central?',
-    opts:['Minérios e mineração intensa','Apenas recursos pesqueiros','Somente florestas tropicais','Reservas de água doce exclusivamente'],
-    ci:0,
-    fb:'A Ásia Central é rica em minérios e recursos energéticos, com intensa atividade de mineração.'
-  },{
-    visual:'',
-    q:'O que é a Nova Rota da Seda?',
-    opts:['Um tratado ambiental europeu','Projeto chinês de infraestrutura Ásia-Europa','Uma rota exclusiva de turismo marítimo','Um bloco econômico da América do Sul'],
-    ci:1,
-    fb:'A Nova Rota da Seda é um projeto chinês de infraestrutura que busca conectar a Ásia à Europa por terra e mar.'
-  },{
-    visual:'',
-    q:'No Sul da Ásia, a agricultura depende fortemente de quê?',
-    opts:['Do regime de monções','De geleiras permanentes','De irrigação por energia eólica','De chuvas de granizo sazonais'],
-    ci:0,
-    fb:'No Sul da Ásia, a agricultura depende fortemente do regime de monções, que define os períodos de chuva e seca.'
-  },{
-    visual:'',
-    q:'Além da agricultura, o que caracteriza a economia da Índia atualmente?',
-    opts:['A ausência total de setor de serviços','Um polo emergente de tecnologia da informação (TI)','A dependência exclusiva da pesca','Uma economia baseada só em mineração'],
-    ci:1,
-    fb:'A Índia se tornou um importante polo de tecnologia da informação (TI), com grandes centros de serviços digitais.'
-  },{
-    visual:'',
-    q:'O Mar do Norte é uma importante fonte de quais recursos para a Europa?',
-    opts:['Petróleo e gás natural','Apenas pesca artesanal','Somente energia solar','Minérios de ferro exclusivamente'],
-    ci:0,
-    fb:'O Mar do Norte é uma importante fonte de petróleo e gás natural para países europeus.'
-  },{
-    visual:'',
-    q:'A transição energética europeia tem destaque em quais países e fontes?',
-    opts:['Energia eólica na Dinamarca e solar na Espanha','Energia nuclear exclusiva em toda a Europa','Uso exclusivo de carvão mineral','Ausência total de energias renováveis'],
-    ci:0,
-    fb:'A Europa lidera uma transição energética, com destaque para a energia eólica na Dinamarca e a energia solar na Espanha.'
-  }
+  {q:'O que é um ponto de estrangulamento no transporte mundial de energia?',
+   opts:['Uma passagem estreita por onde muito fluxo depende','Um país que produz mais petróleo que consome','Um trecho de duto com pressão insuficiente','Uma refinaria que opera acima da capacidade'],
+   ci:0,
+   fb:'🌍 São passagens como Ormuz, Suez e Malaca: geograficamente pequenas, mas por onde passa uma fatia enorme do comércio. Quem controla uma delas tem poder de barganha muito acima do seu tamanho econômico ou militar.'},
+
+  {q:'Por que o estreito de Ormuz é chamado de "válvula do planeta"?',
+   opts:['Porque separa o mar Negro do Mediterrâneo','Porque por ali passa boa parte do petróleo marítimo','Porque é o ponto mais profundo do Índico','Porque liga o Ártico ao Atlântico Norte'],
+   ci:1,
+   fb:'🌍 É a única saída marítima do Golfo Pérsico, onde estão as maiores reservas do mundo. Qualquer tensão ali faz o preço do barril subir no planeta inteiro — e é por isso que a Arábia Saudita construiu oleodutos terrestres até o mar Vermelho.'},
+
+  {q:'O que é o "dilema de Malaca", nome dado pela própria China?',
+   opts:['A dificuldade de navegar em águas rasas','A disputa territorial com a Indonésia','A dependência de um único estreito para importar','O custo elevado das taxas de passagem'],
+   ci:2,
+   fb:'🌍 Quase todo o petróleo importado pela China atravessa o estreito de Malaca. Reduzir essa dependência é uma das razões da Nova Rota da Seda: dutos e ferrovias por terra e portos no Índico contornam o gargalo marítimo.'},
+
+  {q:'Em 2021, um navio encalhado bloqueou o canal de Suez por seis dias. Qual foi a alternativa usada?',
+   opts:['Descarregar a carga em portos do mar Vermelho','Aguardar sem qualquer rota alternativa','Usar o estreito de Bósforo como desvio','Contornar a África pelo cabo da Boa Esperança'],
+   ci:3,
+   fb:'🧮 Contornar a África acrescenta milhares de quilômetros e mais de uma semana de viagem. 🌍 O episódio mostrou o quanto o comércio global depende de pouquíssimos pontos: seis dias de bloqueio bastaram para travar cadeias de produção no mundo inteiro.'},
+
+  {q:'Qual é o objetivo geopolítico da Nova Rota da Seda para a China?',
+   opts:['Garantir recursos por terra e ampliar influência','Substituir totalmente o transporte marítimo','Impedir o comércio entre Europa e Rússia','Reduzir o consumo interno de energia'],
+   ci:0,
+   fb:'🌍 A Iniciativa do Cinturão e Rota é o maior programa de infraestrutura já lançado por um país. A lógica é dupla: acessar recursos por vias que não dependem dos estreitos e criar laços econômicos — e políticos — com os países atravessados.'},
+
+  {q:'Por que a Ásia Central tem posição estratégica apesar de não ter litoral?',
+   opts:['Porque produz mais petróleo que o Oriente Médio','Porque possui recursos e liga a China à Europa','Porque controla a nascente dos grandes rios asiáticos','Porque concentra a maior população do continente'],
+   ci:1,
+   fb:'🌍 Não ter saída para o mar é normalmente uma desvantagem — mas quando o país fica no caminho terrestre entre dois mercados gigantes, a posição vira ativo. Cazaquistão, Uzbequistão e vizinhos são o coração dos corredores da Nova Rota da Seda.'},
+
+  {q:'Por que a Europa acelerou a transição energética depois de 2022?',
+   opts:['Porque as reservas do Mar do Norte se esgotaram','Porque o consumo de energia caiu bruscamente','Porque a dependência de gás virou risco estratégico','Porque as renováveis ficaram mais baratas que tudo'],
+   ci:2,
+   fb:'🌍 Depender de um único fornecedor de energia é vulnerabilidade política, não só econômica. A resposta foi dupla: diversificar fornecedores (corredor sul, via Turquia) e acelerar as renováveis — eólica na Dinamarca, solar na Espanha, hidrelétrica na Noruega.'},
+
+  {q:'O que o degelo do Ártico está provocando geopoliticamente?',
+   opts:['A retirada de todos os países da região','A criação de uma reserva ambiental internacional','O fim da navegação comercial na região','A disputa por rotas e reservas no fundo marinho'],
+   ci:3,
+   fb:'🌍 Rússia, Canadá, Estados Unidos, Noruega e Dinamarca (pela Groenlândia) reivindicam áreas do leito do oceano Ártico. É o caso raro em que a mudança climática <b>abre</b> uma fronteira nova — e, com ela, um conflito novo.'},
+
+  {q:'Por que países do Golfo, como os Emirados Árabes, investem em turismo e serviços?',
+   opts:['Para diversificar e não depender só do petróleo','Porque a exportação de petróleo foi proibida','Para atender exigências ambientais da ONU','Porque o petróleo deles já se esgotou'],
+   ci:0,
+   fb:'🌍 Uma economia sustentada por um único produto fica refém do preço dele. Dubai é o exemplo mais visível dessa estratégia: apostou em aviação, turismo, logística e serviços financeiros para construir uma economia que sobreviva ao fim do barril.'},
+
+  {q:'Um navio leva 12 dias pelo Suez e 24 dias contornando a África. Qual é o acréscimo percentual?',
+   opts:['200%','100%','12%','50%'],
+   ci:1,
+   fb:'🧮 24 − 12 = 12 dias a mais; 12 ÷ 12 = 1, ou seja, 100% — a viagem dobra. 🌍 Esse tempo extra vira custo de combustível, de tripulação e de estoque parado, e é exatamente o que se paga quando um estrangulamento fecha.'},
+
+  {q:'Qual é a principal fonte própria de petróleo e gás da Europa?',
+   opts:['O mar Mediterrâneo','O mar Negro','O Mar do Norte','O mar Cáspio'],
+   ci:2,
+   fb:'🌍 Explorado sobretudo por Noruega e Reino Unido, o Mar do Norte é a principal produção europeia — mas é pouco diante do que o continente consome. Essa diferença entre produzir e consumir é a raiz da dependência energética europeia.'},
+
+  {q:'A Índia importa a maior parte do petróleo que consome. Que vantagem geográfica ela tem nisso?',
+   opts:['A existência de dutos terrestres até a Rússia','O acesso direto ao Mar do Norte europeu','A produção interna cobrir metade do consumo','A proximidade do Golfo, com rota curta'],
+   ci:3,
+   fb:'🌍 A rota do Golfo até os portos indianos é curta e atravessa um único estrangulamento, Ormuz. Compare com o Japão, que depende da mesma origem mas precisa cruzar Ormuz <b>e</b> Malaca — dois gargalos em sequência.'}
 ];
 
-function shuffleOne(q){
-  const indices=[0,1,2,3];
-  for(let i=indices.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [indices[i],indices[j]]=[indices[j],indices[i]]; }
-  const newOpts=indices.map(i=>q.opts[i]);
-  const newCI=indices.indexOf(q.ci);
-  return {...q,opts:newOpts,ci:newCI};
-}
-function shuffleOpts(qraw){
-  const shuffledOrder=shuffleArray(qraw);
-  const out=shuffledOrder.map(shuffleOne);
-  for(let i=2;i<out.length;i++){
-    let tries=0;
-    while(out[i].ci===out[i-1].ci && out[i].ci===out[i-2].ci && tries<25){
-      out[i]=shuffleOne(shuffledOrder[i]);
-      tries++;
-    }
-  }
-  return out;
-}
-
+function shuffleOne(q){const i=[0,1,2,3];for(let k=i.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[i[k],i[j]]=[i[j],i[k]];}return {...q,opts:i.map(x=>q.opts[x]),ci:i.indexOf(q.ci)};}
+function shuffleOpts(r){const o=shuffleArray(r),out=o.map(shuffleOne);for(let i=2;i<out.length;i++){let t=0;while(out[i].ci===out[i-1].ci&&out[i].ci===out[i-2].ci&&t<25){out[i]=shuffleOne(o[i]);t++;}}return out;}
 let QUIZ=shuffleOpts(QRAW);
 let QS={cur:0,ans:Array(QUIZ.length).fill(null)};
-let quizScore=0;
-let uiLocked=false;
+let quizScore=0,uiLocked=false;
 const COOLDOWN_MS=280;
-
 function renderQ(){
-  const prog=document.getElementById('qprog');
-  prog.innerHTML=QUIZ.map((q,i)=>{
-    let c='q-dot';
-    if(QS.ans[i]!==null) c+=QS.ans[i]===q.ci?' ok':' err';
-    else if(i===QS.cur) c+=' cur';
-    return `<div class="${c}"></div>`;
-  }).join('');
-
+  document.getElementById('qprog').innerHTML=QUIZ.map((q,i)=>{let c='q-dot';if(QS.ans[i]!==null)c+=QS.ans[i]===q.ci?' ok':' err';else if(i===QS.cur)c+=' cur';return `<div class="${c}"></div>`;}).join('');
   if(QS.cur>=QUIZ.length){
     document.getElementById('qcontent').style.display='none';
-    const sc=QS.ans.filter((a,i)=>a===QUIZ[i].ci).length;
-    quizScore=sc;
-    const sb=document.getElementById('scorebox');sb.style.display='block';
+    const sc=QS.ans.filter((a,i)=>a===QUIZ[i].ci).length; quizScore=sc;
+    document.getElementById('scorebox').style.display='block';
     document.getElementById('scoren').textContent=`${sc}/${QUIZ.length}`;
-    const pct=Math.round(sc/QUIZ.length*100);
-    const msgs=['Continue praticando! Releia o tutorial com atenção e tente novamente.','Bom progresso! Você está quase dominando o conteúdo!','Muito bem! Você entendeu o conteúdo!','Perfeito! Desempenho de excelência!'];
-    document.getElementById('scores').textContent=pct<50?msgs[0]:pct<75?msgs[1]:pct<100?msgs[2]:msgs[3];
-    enviarPontuacaoTotal();
-    return;
+    const p=Math.round(sc/QUIZ.length*100);
+    const m=['Continue praticando! Releia o tutorial e tente novamente.','Bom progresso! Você está quase dominando o conteúdo!','Muito bem! Você entendeu o conteúdo!','Perfeito! Desempenho de excelência!'];
+    document.getElementById('scores').textContent=p<50?m[0]:p<75?m[1]:p<100?m[2]:m[3];
+    enviarPontuacaoTotal(); return;
   }
   document.getElementById('scorebox').style.display='none';
   document.getElementById('qcontent').style.display='block';
-  const q=QUIZ[QS.cur];
-  const prev=QS.ans[QS.cur];
-  const done=prev!==null;
-
+  const q=QUIZ[QS.cur],pv=QS.ans[QS.cur],done=pv!==null;
   document.getElementById('qcontent').innerHTML=`
-    <div class="card">
-      ${q.visual?`<div class="q-visual">${q.visual}</div>`:''}
-      <div class="q-text">Questão ${QS.cur+1}: ${q.q}</div>
-      <div class="q-opts">${q.opts.map((o,i)=>{
-        let c='q-opt';
-        if(done){c+=' dis';if(i===q.ci)c+=' ok';else if(i===prev)c+=' err';}
-        return `<button class="${c}" onclick="ansQ(${i})">${String.fromCharCode(65+i)}) ${o}</button>`;
-      }).join('')}</div>
-    </div>
-    <div class="q-nav">
-      <button class="btn" onclick="prevQ()" ${(QS.cur===0||uiLocked)?'disabled':''}>← Anterior</button>
-      <span class="q-ctr">${QS.cur+1} de ${QUIZ.length}</span>
-    </div>`;
+    <div class="card"><div class="q-text">Questão ${QS.cur+1}: ${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>{let c='q-opt';if(done){c+=' dis';if(i===q.ci)c+=' ok';else if(i===pv)c+=' err';}return `<button class="${c}" onclick="ansQ(${i})">${String.fromCharCode(65+i)}) ${o}</button>`;}).join('')}</div></div>
+    <div class="q-nav"><button class="btn" onclick="prevQ()" ${(QS.cur===0||uiLocked)?'disabled':''}>← Anterior</button><span class="q-ctr">${QS.cur+1} de ${QUIZ.length}</span></div>`;
 }
-function ansQ(i){
-  if(uiLocked) return;
-  if(QS.ans[QS.cur]!==null) return;
-  uiLocked=true;
-  QS.ans[QS.cur]=i;
-  renderQ();
-  const correct=i===QUIZ[QS.cur].ci;
-  correct?sfxCorrect():sfxWrong();
-  showBalloon(correct, QUIZ[QS.cur]);
+function ansQ(i){ if(uiLocked)return; if(QS.ans[QS.cur]!==null)return; uiLocked=true;QS.ans[QS.cur]=i;renderQ(); const ok=i===QUIZ[QS.cur].ci; ok?sfxCorrect():sfxWrong(); showBalloon(ok,QUIZ[QS.cur]); }
+function prevQ(){ if(uiLocked)return; if(QS.cur>0){QS.cur--;renderQ();} }
+function restartQ(){ QUIZ=shuffleOpts(QRAW);QS={cur:0,ans:Array(QUIZ.length).fill(null)};quizScore=0;uiLocked=false;document.getElementById('balloonOverlay').classList.remove('show','err');enviarPontuacaoTotal();renderQ(); }
+const CONGRATS=["Mandou bem! ✅","Isso aí! 🎯","Show de bola! 🌟","Acertou em cheio! 🔥","Excelente! 💪","Perfeito! 🏆","Muito bem! 👏","Na mosca! 🎯","Você está craque. 🧠","Certeiro! 🚀","Impecável! 💎","Top demais! 🔝"];
+function showBalloon(ok,q){
+  const ov=document.getElementById('balloonOverlay'),last=QS.cur===QUIZ.length-1;
+  ov.classList.toggle('err',!ok);
+  if(ok){document.getElementById('balloonEmoji').textContent=['🎉','✅','🌟','🔥','🏆'][Math.floor(Math.random()*5)];
+    document.getElementById('balloonTitle').textContent='Resposta correta!';
+    document.getElementById('balloonMsg').innerHTML='<b>'+CONGRATS[Math.floor(Math.random()*CONGRATS.length)]+'</b><br><br>'+q.fb;
+  }else{document.getElementById('balloonEmoji').textContent='💡';
+    document.getElementById('balloonTitle').textContent='Não foi dessa vez';
+    document.getElementById('balloonMsg').innerHTML='A correta era <b>'+String.fromCharCode(65+q.ci)+') '+q.opts[q.ci]+'</b>.<br><br>'+q.fb;}
+  document.getElementById('balloonBtn').textContent=last?'Ver resultado →':'Continuar →';
+  ov.classList.add('show');
 }
-function prevQ(){ if(uiLocked) return; if(QS.cur>0){QS.cur--;renderQ();} }
-function restartQ(){
-  QUIZ=shuffleOpts(QRAW);QS={cur:0,ans:Array(QUIZ.length).fill(null)};quizScore=0;uiLocked=false;
-  document.getElementById('balloonOverlay').classList.remove('show','err');
-  enviarPontuacaoTotal();
-  renderQ();
-}
-
-const CONGRATS=[
-"Mandou bem! ✅","Isso aí! Resposta certa. 🎯","Show de bola! 🌟","Acertou em cheio! 🔥",
-"Excelente! Continue assim. 💪","Perfeito! Você manda bem nisso. 🏆","Muito bem! 👏","Na mosca! 🎯",
-"Isso mesmo! Você está craque. 🧠","Aí sim! Resposta na régua. 📐","Sensacional! Continue focado. ✨",
-"Boa! Seu raciocínio está afiado. 🔍","Parabéns! Você domina o assunto. 👏","Certeiro! Bora pra próxima. 🚀",
-"Isso! Você está voando. ✈️","Resposta impecável! 💎","Muito bom! Continue nesse ritmo. ⏱️",
-"Você acertou! Segue o jogo. 🎮","Top demais! 🔝","Boa, hein! Vai que é sua. 💥",
-"Correto! Você está mandando bem. 👍","Demais! Isso é conhecimento de verdade. 📚","Uhul! Resposta certeira. 🙌",
-"Isso! Confiança nesse conteúdo. 💪","Excelente raciocínio! 🧩","Acertou! Segue firme. 🏃",
-"Boa demais! Você é fera nisso. 🐆","Certíssimo! 🎉","Isso aí, campeão(ã)! 🏅","Você mandou muito bem! 🙌",
-"Resposta na régua! 📏","Sensacional! Continue assim. 🌈","Boa! Você está evoluindo. 📈",
-"Show! Isso é dedicação. 🎬","Muito bem pensado! 🧠","Isso! Você entendeu direitinho. ✅",
-"Perfeito! Bora continuar. 🔄","Parabéns! Cada acerto conta. ➕","Correto! Seu esforço está valendo. 💯",
-"Aí sim, hein! 👌","Muito bem! Continue estudando assim. 📖","Você foi bem! Confiança total. 🌟",
-"Certo! Próxima pergunta te espera. ➡️","Que resposta! 🔥","Boa! Seu conhecimento tá afiado. ⚔️",
-"Isso mesmo, parabéns! 🎊","Você está mandando muito bem hoje! ☀️","Resposta certeira, adorei! 💚",
-"Excelente! Continue firme no propósito. 🎯","Isso! Vai com tudo pra próxima. 💨",
-"Muito bem! Você está craque nesse tema. 🧠","Boa! Você está no caminho certo. 🛤️",
-"Perfeito! Continue confiante. 🦸","Show! Aprendizado de verdade. 🎓","Certo! Você merece esse ponto. ⭐",
-"Isso aí! Você está brilhando. ✨","Muito bem! Foco total. 🎯","Boa resposta! Continue assim. 🙂",
-"Você acertou de novo! Sequência boa. 🔁","Isso! Cada acerto é uma vitória. 🏆",
-"Correto! Seu estudo está dando resultado. 📊","Muito bem! Você está craque. 🧑‍🎓",
-"Boa! Isso mostra que você entendeu. 💡","Isso aí! Segue o jogo com tudo. 🎮","Excelente resposta! 🌟",
-"Você mandou bem demais! 🙌","Certo! Continue com essa energia. ⚡","Perfeito! Você está evoluindo rápido. 🚀",
-"Boa! Vamos para a próxima. ➡️","Isso! Você está com tudo hoje. 🔥","Muito bem! Confiança em alta. 📈",
-"Resposta certa! Você é fera. 🐯","Show de bola! Continue assim. ⚽","Isso aí! Você está no ponto certo. 📍",
-"Correto! Seu foco está valendo a pena. 🎯","Muito bem! Cada questão te deixa mais forte. 💪",
-"Boa! Isso é aprendizado de verdade. 📚","Você acertou! Parabéns pelo empenho. 🙏",
-"Isso! Continue nesse embalo. 🎶","Excelente! Você está arrasando. 💥","Certo! Bora seguir com tudo. 🏁",
-"Muito bem! Você está cada vez melhor. 🌱","Boa resposta! Confiança lá em cima. 📈",
-"Isso aí! Sua dedicação está valendo. 🕒","Perfeito! Continue assim até o final. 🏁",
-"Você mandou bem! Segue firme. 🧭","Correto! Isso mostra que você estudou. 📖",
-"Muito bem! Você está no seu melhor momento. 🌟","Boa! Cada acerto conta muito. ➕",
-"Isso! Continue confiante assim. 💚","Excelente! Você está mandando muito bem. 🏆",
-"Certo! Vamos pra próxima com essa energia. ⚡","Muito bem! Você está de parabéns. 🎉",
-"Boa resposta! Continue assim, sem parar. 🏃‍♂️","Isso aí! Você está brilhando hoje. ✨",
-"Perfeito! Seu raciocínio está no ponto. 🧠","Você acertou! Continue com essa dedicação. 📌",
-"Correto! Isso é resultado de bom estudo. 🎓","Muito bem! Falta pouco pra terminar com chave de ouro. 🔑",
-"Excelente! Você concluiu essa com maestria. 🏅"
-];
-
-function showBalloon(correct,q){
-  const overlay=document.getElementById('balloonOverlay');
-  const emoji=document.getElementById('balloonEmoji');
-  const title=document.getElementById('balloonTitle');
-  const msg=document.getElementById('balloonMsg');
-  const btn=document.getElementById('balloonBtn');
-  const isLast=QS.cur===QUIZ.length-1;
-  overlay.classList.toggle('err',!correct);
-  if(correct){
-    emoji.textContent=['🎉','✅','🌟','🔥','🏆'][Math.floor(Math.random()*5)];
-    title.textContent='Resposta correta!';
-    msg.textContent=CONGRATS[Math.floor(Math.random()*CONGRATS.length)];
-  } else {
-    emoji.textContent='💡';
-    title.textContent='Não foi dessa vez';
-    const letra=String.fromCharCode(65+q.ci);
-    msg.textContent=`A alternativa correta era ${letra}) ${q.opts[q.ci]}. ${q.fb}`;
-  }
-  btn.textContent=isLast?'Ver resultado →':'Continuar →';
-  overlay.classList.add('show');
-}
-function continueBalloon(){
-  const overlay=document.getElementById('balloonOverlay');
-  if(!overlay.classList.contains('show')) return;
-  overlay.classList.remove('show');
-  QS.cur++;
-  renderQ();
-  setTimeout(()=>{ uiLocked=false; renderQ(); }, COOLDOWN_MS);
-}
+function continueBalloon(){ const ov=document.getElementById('balloonOverlay'); if(!ov.classList.contains('show'))return; ov.classList.remove('show'); QS.cur++;renderQ(); setTimeout(()=>{uiLocked=false;renderQ();},COOLDOWN_MS); }
 
 /* ═══════════════════════════════════════════════════════════════════
-   PRÁTICA — "ROTA DOS RECURSOS"
-   ───────────────────────────────────────────────────────────────────
-   Mecânica nova: Etapa 1 - 8 características (2 por região) aparecem
-   uma a uma; o aluno clica na região correspondente entre 4 botões
-   sempre visíveis; cada resposta acumula uma bolinha (ok/err) na coluna
-   de progresso daquela região. Etapa 2 - para cada uma das 4 regiões,
-   uma pergunta de síntese sobre a estratégia econômica mais ampla.
-   Nunca trava: errar só desconta pontos.
+   PRÁTICA — "SALA DE CONTROLE"
+   Rede de dutos e rotas marítimas da Eurásia. O aluno abre válvulas
+   para levar o recurso da origem ao destino, contornando os pontos de
+   estrangulamento bloqueados — e sem gastar válvula a mais.
    ═══════════════════════════════════════════════════════════════════ */
-const PTS_CERTO_E1=15, PTS_ERRO_E1=5;
-const PTS_CERTO_E2=25, PTS_ERRO_E2=8;
+const PTS_ACERTO=25;
 
-const REGIOES=[
-  {id:'orientemedio', nome:'Oriente Médio'},
-  {id:'asiacentral', nome:'Ásia Central'},
-  {id:'suldaasia', nome:'Sul da Ásia'},
-  {id:'europa', nome:'Europa'}
+const NOS=[
+  {id:'art',nome:'Ártico',            tipo:'origem', x:112,y:16, sub:'reservas em disputa'},
+  {id:'mno',nome:'Mar do Norte',      tipo:'origem', x:44, y:44, sub:'petróleo e gás'},
+  {id:'sib',nome:'Sibéria Ocidental', tipo:'origem', x:186,y:28, sub:'gás natural'},
+  {id:'asc',nome:'Ásia Central',      tipo:'origem', x:156,y:78, sub:'petróleo e minérios'},
+  {id:'gol',nome:'Golfo Pérsico',     tipo:'origem', x:108,y:126,sub:'petróleo'},
+  {id:'rus',nome:'Rússia europeia',   tipo:'transito',x:120,y:56, sub:'gasodutos'},
+  {id:'tur',nome:'Turquia',           tipo:'transito',x:92, y:100,sub:'corredor sul'},
+  {id:'ver',nome:'Mar Vermelho',      tipo:'transito',x:84, y:142,sub:'oleoduto terrestre'},
+  {id:'orm',nome:'Estreito de Ormuz', tipo:'estreito',x:136,y:140,sub:'estrangulamento'},
+  {id:'suz',nome:'Canal de Suez',     tipo:'estreito',x:66, y:118,sub:'estrangulamento'},
+  {id:'mlc',nome:'Estreito de Malaca',tipo:'estreito',x:214,y:152,sub:'estrangulamento'},
+  {id:'bos',nome:'Estreito de Bósforo',tipo:'estreito',x:88,y:74, sub:'estrangulamento'},
+  {id:'cbe',nome:'Cabo da Boa Esperança',tipo:'estreito',x:28,y:158,sub:'rota longa'},
+  {id:'eur',nome:'Europa Ocidental',  tipo:'destino', x:26, y:88, sub:'mercado'},
+  {id:'ind',nome:'Índia',             tipo:'destino', x:180,y:132,sub:'mercado'},
+  {id:'chn',nome:'China',             tipo:'destino', x:240,y:92, sub:'mercado'},
+  {id:'jap',nome:'Japão',             tipo:'destino', x:278,y:66, sub:'mercado'}
 ];
-
-const CARACTERISTICAS=[
-  {texto:'Forte dependência da extração e exportação de petróleo', regiao:'orientemedio'},
-  {texto:'Diversificação econômica via turismo e tecnologia (como em Dubai)', regiao:'orientemedio'},
-  {texto:'Região rica em minérios, com forte atividade de mineração', regiao:'asiacentral'},
-  {texto:'Posição estratégica na Nova Rota da Seda chinesa', regiao:'asiacentral'},
-  {texto:'Agricultura fortemente dependente do regime de monções', regiao:'suldaasia'},
-  {texto:'Polo emergente de tecnologia da informação (TI)', regiao:'suldaasia'},
-  {texto:'Exploração de petróleo e gás natural no Mar do Norte', regiao:'europa'},
-  {texto:'Disputa geopolítica pelo Ártico e pela Groenlândia', regiao:'europa'}
+const DUTOS=[
+  {a:'gol',b:'orm',t:'mar'}, {a:'gol',b:'ver',t:'duto'},
+  {a:'orm',b:'mlc',t:'mar'}, {a:'orm',b:'ind',t:'mar'}, {a:'orm',b:'suz',t:'mar'}, {a:'orm',b:'cbe',t:'mar'},
+  {a:'ver',b:'suz',t:'mar'}, {a:'suz',b:'eur',t:'mar'}, {a:'cbe',b:'eur',t:'mar'},
+  {a:'mlc',b:'chn',t:'mar'}, {a:'mlc',b:'jap',t:'mar'}, {a:'chn',b:'jap',t:'mar'},
+  {a:'asc',b:'chn',t:'duto'}, {a:'asc',b:'rus',t:'duto'}, {a:'asc',b:'tur',t:'duto'}, {a:'asc',b:'sib',t:'duto'},
+  {a:'sib',b:'rus',t:'duto'}, {a:'sib',b:'chn',t:'duto'},
+  {a:'rus',b:'eur',t:'duto'}, {a:'tur',b:'bos',t:'duto'}, {a:'bos',b:'eur',t:'mar'},
+  {a:'mno',b:'eur',t:'duto'}, {a:'art',b:'mno',t:'mar'}, {a:'art',b:'rus',t:'mar'},
+  {a:'ind',b:'chn',t:'duto'}
 ];
-
-const SINTESES=[
-  {
-    regiao:'orientemedio',
-    pergunta:'Qual é a principal estratégia econômica de longo prazo do Oriente Médio, além do petróleo?',
-    correta:'Diversificar a economia com turismo, tecnologia e finanças (como em Dubai)'
-  },
-  {
-    regiao:'asiacentral',
-    pergunta:'Qual é a principal importância estratégica da Ásia Central para a China?',
-    correta:'Ser uma rota-chave da Nova Rota da Seda, ligando Ásia e Europa'
-  },
-  {
-    regiao:'suldaasia',
-    pergunta:'Além da agricultura ligada às monções, o que caracteriza a economia do Sul da Ásia hoje?',
-    correta:'O crescimento de um polo de tecnologia da informação (TI), como na Índia'
-  },
-  {
-    regiao:'europa',
-    pergunta:'Além da exploração do Mar do Norte, o que caracteriza a política energética europeia atual?',
-    correta:'A transição para energias renováveis, como a eólica na Dinamarca e a solar na Espanha'
+function noPorId(id){ return NOS.filter(n=>n.id===id)[0]; }
+function chaveDuto(i){ return i; }
+function vizinhos(id,bloq,abertos,soAbertos){
+  const out=[];
+  DUTOS.forEach((d,i)=>{
+    if(soAbertos&&!abertos[i]) return;
+    let o=null;
+    if(d.a===id) o=d.b; else if(d.b===id) o=d.a; else return;
+    if(bloq.indexOf(o)>=0) return;
+    out.push({no:o,idx:i});
+  });
+  return out;
+}
+/* menor número de válvulas entre origem e destino, respeitando bloqueios */
+function menorRota(orig,dest,bloq){
+  if(bloq.indexOf(orig)>=0||bloq.indexOf(dest)>=0) return -1;
+  const vis={}; vis[orig]=0; const fila=[orig];
+  while(fila.length){
+    const cur=fila.shift();
+    if(cur===dest) return vis[cur];
+    vizinhos(cur,bloq,null,false).forEach(v=>{
+      if(vis[v.no]===undefined){ vis[v.no]=vis[cur]+1; fila.push(v.no); }
+    });
   }
+  return -1;
+}
+function rotaLiga(orig,dest,bloq,abertos){
+  if(bloq.indexOf(orig)>=0) return false;
+  const vis={}; vis[orig]=1; const fila=[orig];
+  while(fila.length){
+    const cur=fila.shift();
+    if(cur===dest) return true;
+    vizinhos(cur,bloq,abertos,true).forEach(v=>{ if(!vis[v.no]){ vis[v.no]=1; fila.push(v.no); } });
+  }
+  return false;
+}
+
+const ORDENS=[
+  {orig:'gol',dest:'jap',bloq:[],rec:'petróleo',
+   ctx:'Rota normal de abastecimento do Japão, que importa praticamente todo o petróleo que consome.',
+   porque:'🌍 O Japão é o caso extremo de dependência energética: quase não tem recursos próprios e importa por mar. A rota do Golfo até o Leste Asiático atravessa dois estrangulamentos seguidos — Ormuz e Malaca —, e é essa vulnerabilidade que faz o país investir tanto em estoques e em fontes alternativas.'},
+  {orig:'gol',dest:'eur',bloq:['orm'],rec:'petróleo',
+   ctx:'Ormuz está fechado por uma crise regional. A Europa continua precisando do petróleo.',
+   porque:'🌍 Por Ormuz passa uma fatia enorme do petróleo transportado por mar no mundo — daí o apelido de "válvula do planeta". Justamente por isso a Arábia Saudita construiu oleodutos terrestres até o mar Vermelho: para poder embarcar sem depender do estreito.'},
+  {orig:'gol',dest:'eur',bloq:['suz'],rec:'petróleo',
+   ctx:'O canal de Suez está obstruído. O petróleo precisa chegar à Europa mesmo assim.',
+   porque:'🌍 Foi o que aconteceu em 2021, quando um navio encalhado bloqueou o canal por seis dias e travou uma parte enorme do comércio mundial. A alternativa é contornar a África pelo cabo da Boa Esperança — mais segura, porém milhares de quilômetros mais longa.'},
+  {orig:'gol',dest:'chn',bloq:['mlc'],rec:'petróleo',
+   ctx:'Malaca está congestionado. Encontre outro caminho até o mercado chinês.',
+   porque:'🌍 Por Malaca passa boa parte do comércio marítimo mundial, e a China chama sua dependência dele de "dilema de Malaca". A resposta chinesa foi investir em rotas terrestres e em portos no oceano Índico — exatamente a lógica da Nova Rota da Seda.'},
+  {orig:'asc',dest:'chn',bloq:[],rec:'petróleo e minérios',
+   ctx:'A Nova Rota da Seda liga a Ásia Central diretamente ao mercado chinês por terra.',
+   porque:'🌍 A Iniciativa do Cinturão e Rota é o maior programa de infraestrutura já lançado por um país. Para a China, a lógica é dupla: garantir recursos por via terrestre, longe dos estreitos marítimos, e ampliar sua influência sobre os países atravessados.'},
+  {orig:'asc',dest:'eur',bloq:['rus'],rec:'gás natural',
+   ctx:'A rota russa está indisponível. Leve o gás da Ásia Central à Europa pelo corredor sul.',
+   porque:'🌍 Depois de 2022 a Europa acelerou a busca por gás que não passasse pela Rússia, e o corredor sul — via Turquia e Bósforo — ganhou importância estratégica. Diversificar fornecedor virou questão de segurança nacional, não só de preço.'},
+  {orig:'sib',dest:'eur',bloq:['rus'],rec:'gás natural',
+   ctx:'Sem passar pelo território russo europeu, leve o gás siberiano até a Europa.',
+   porque:'🌍 Repare quantas válvulas isso custa: o gás precisa dar uma volta enorme pela Ásia Central e pelo corredor sul. É a demonstração prática de que geografia é custo — quem controla o caminho curto tem poder de negociação.'},
+  {orig:'art',dest:'eur',bloq:[],rec:'petróleo do Ártico',
+   ctx:'Com o degelo, novas rotas árticas se abriram. Leve o recurso até o mercado europeu.',
+   porque:'🌍 O degelo transformou o Ártico em fronteira de disputa: Rússia, Canadá, EUA, Noruega e Dinamarca (pela Groenlândia) reivindicam áreas do fundo marinho. É o raro caso em que a mudança climática <i>abre</i> uma rota — e cria um conflito geopolítico novo.'},
+  {orig:'mno',dest:'eur',bloq:[],rec:'petróleo e gás',
+   ctx:'A produção europeia própria: do Mar do Norte direto ao mercado.',
+   porque:'🌍 O Mar do Norte é a principal fonte de petróleo e gás da própria Europa, explorada sobretudo por Noruega e Reino Unido. É pouco perto do que o continente consome — e é essa diferença que explica a dependência de importações e a corrida pela transição energética.'},
+  {orig:'gol',dest:'ind',bloq:[],rec:'petróleo',
+   ctx:'Abastecimento do mercado indiano, um dos que mais crescem no mundo.',
+   porque:'🌍 A Índia importa a maior parte do petróleo que consome, e a proximidade do Golfo é uma vantagem logística enorme: a rota é curta e atravessa um único estrangulamento. Crescimento econômico e demanda por energia caminham juntos.'}
 ];
 
-let rr=null;
+let sc=null, practiceScore=0;
+function getSC(){ return sc; }
+function getPS(){ return practiceScore; }
 
-function initRotaRecursos(){
-  rr={iniciado:false};
-  renderIntroGeralRota();
+function resetSala(){
+  practiceScore=0;
+  sc={ordem:shuffleArray(ORDENS.map((_,i)=>i)),cur:0,acertos:0,
+      abertos:{}, revelar:null, finalizado:false};
+  renderPratica();
 }
+function ordemAtual(){ return ORDENS[sc.ordem[sc.cur]]; }
+function orcamento(){ const o=ordemAtual(); return menorRota(o.orig,o.dest,o.bloq); }
+function abertas(){ return Object.keys(sc.abertos).filter(k=>sc.abertos[k]).length; }
 
-function renderIntroGeralRota(){
-  document.getElementById('rrWrapOuter').innerHTML=`
-    <div class="rr-intro">
-      <h3>🛤️ Como funciona</h3>
-      <p>Etapa 1: <strong>8 características</strong> — associe cada uma à região certa (Oriente Médio, Ásia Central, Sul da Ásia ou Europa). Etapa 2: <strong>4 perguntas de síntese</strong>, uma por região. Errar não trava — só desconta pontos.</p>
-      <button class="btn btn-p" onclick="comecarRotaRecursos()">🛤️ Começar</button>
-    </div>`;
+/* abrir válvula é manipulação livre */
+function alternarValvula(i){
+  if(!sc||sc.finalizado||sc.revelar) return;
+  if(i<0||i>=DUTOS.length) return;
+  const o=ordemAtual(), d=DUTOS[i];
+  if(o.bloq.indexOf(d.a)>=0||o.bloq.indexOf(d.b)>=0){ sfxBloqSc(); return; }
+  if(sc.abertos[i]){ delete sc.abertos[i]; sfxFecha(); }
+  else{
+    if(abertas()>=orcamento()){ sfxBloqSc(); return; }
+    sc.abertos[i]=true; sfxAbre();
+  }
+  renderPratica();
 }
-
-function comecarRotaRecursos(){
+function fecharTudo(){
+  if(!sc||sc.finalizado||sc.revelar) return;
+  sc.abertos={}; sfxFecha(); renderPratica();
+}
+function bombear(){
+  if(!sc||sc.finalizado||sc.revelar) return;
+  if(abertas()<orcamento()) return;
+  if(!farmePodeResponder()) return;
+  const o=ordemAtual();
+  const liga=rotaLiga(o.orig,o.dest,o.bloq,sc.abertos);
+  const ok=liga&&abertas()<=orcamento();
+  if(ok){ sc.acertos++; practiceScore+=PTS_ACERTO; sfxCorrect(); } else sfxWrong();
+  sc.revelar={ok:ok,liga:liga,o:o,orc:orcamento()};
+  renderPratica();
+}
+/* o aluno fecha a caixa — nada avança sozinho */
+function avancarOrdem(){
+  if(!sc||sc.finalizado||!sc.revelar) return;
   sfxClick();
-  rr={
-    etapa:1,
-    ordemCarac:shuffleArray(CARACTERISTICAS.map((_,i)=>i)),
-    idxCarac:0,
-    progresso:{orientemedio:[], asiacentral:[], suldaasia:[], europa:[]},
-    ordemSintese:shuffleArray(SINTESES.map((_,i)=>i)),
-    idxSintese:0,
-    opcoesSintese:[],
-    flash:null,
-    acertosE1:0, errosE1:0,
-    acertosE2:0, errosE2:0,
-    score:0,
-    finalizado:false
-  };
-  renderRotaRecursos();
+  const ultima=sc.cur>=ORDENS.length-1;
+  sc.revelar=null;
+  if(ultima){ finalizarPratica(); }
+  else { sc.cur++; sc.abertos={}; renderPratica(); }
+  farmeLiberar();
+}
+function finalizarPratica(){ sc.finalizado=true; sfxWin(); renderPratica(); enviarPontuacaoTotal(); }
+function reiniciarPratica(){ sfxClick(); resetSala(); }
+
+/* ── desenho da rede ── */
+function redeSvg(){
+  const o=ordemAtual(), rev=sc.revelar;
+  let s=`<svg class="sc-rede" viewBox="0 0 306 180" xmlns="http://www.w3.org/2000/svg" role="group"
+    aria-label="Rede de dutos e rotas da Eurásia">`;
+  s+=`<rect width="306" height="180" fill="#0d1a22" rx="7"/>`;
+  DUTOS.forEach((d,i)=>{
+    const A=noPorId(d.a), B=noPorId(d.b);
+    const bloqueado=o.bloq.indexOf(d.a)>=0||o.bloq.indexOf(d.b)>=0;
+    const on=!!sc.abertos[i];
+    let cor= bloqueado?'#5a2b2b' : (on?'#5ee0b0':'#2a4152');
+    let larg= on?3.2:1.6;
+    if(rev&&rev.ok&&on) cor='#3fa88a';
+    s+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${cor}" stroke-width="${larg}"
+         stroke-dasharray="${d.t==='duto'?'0':'6 3'}" stroke-linecap="round"
+         ${(rev||bloqueado)?'':`style="cursor:pointer" onclick="alternarValvula(${i})"`}/>`;
+    if(!bloqueado&&!rev){
+      const mx=(A.x+B.x)/2, my=(A.y+B.y)/2;
+      s+=`<circle cx="${mx}" cy="${my}" r="4.6" fill="${on?'#5ee0b0':'#1b2f3d'}" stroke="${on?'#a8f0d8':'#3f5f74'}" stroke-width="1.1"
+           style="cursor:pointer" onclick="alternarValvula(${i})"/>`;
+      if(on) s+=`<circle cx="${mx}" cy="${my}" r="1.8" fill="#04241a" pointer-events="none"/>`;
+    }
+  });
+  NOS.forEach(n=>{
+    const ehO=n.id===o.orig, ehD=n.id===o.dest, bl=o.bloq.indexOf(n.id)>=0;
+    let fill = bl?'#7a2b2b' : ehO?'#e8a020' : ehD?'#3f8fd0' : (n.tipo==='estreito'?'#6b5a3a':'#263d4d');
+    s+=`<circle cx="${n.x}" cy="${n.y}" r="${ehO||ehD?8:6}" fill="${fill}" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`;
+    if(bl) s+=`<text x="${n.x}" y="${n.y+3}" text-anchor="middle" font-size="8" pointer-events="none">✕</text>`;
+    else if(ehO) s+=`<text x="${n.x}" y="${n.y+3}" text-anchor="middle" font-size="7.5" pointer-events="none">⛽</text>`;
+    else if(ehD) s+=`<text x="${n.x}" y="${n.y+3}" text-anchor="middle" font-size="7.5" pointer-events="none">🏭</text>`;
+    const dy = n.y<24?14:-9;
+    s+=`<text x="${n.x}" y="${n.y+dy}" text-anchor="middle" font-size="5.6" font-weight="700"
+         fill="${bl?'#f0a0a0':'#c8dae6'}" pointer-events="none">${n.nome}</text>`;
+  });
+  s+=`</svg>`;
+  return s;
 }
 
-function montarOpcoesSintese(){
-  return shuffleArray(SINTESES.map(s=>s.correta));
-}
+/* ── render ── */
+function renderPratica(){
+  const w=document.getElementById('scWrapOuter');
+  if(!w||!sc) return;
 
-function renderRotaRecursos(){
-  if(rr.etapa===1){
-    const carac = CARACTERISTICAS[rr.ordemCarac[rr.idxCarac]];
-    const f=rr.flash;
-    document.getElementById('rrWrapOuter').innerHTML=`
-      <div class="rr-hud">
-        <div class="rr-chip">Característica ${rr.idxCarac+1}/${CARACTERISTICAS.length}</div>
-        <div class="rr-chip">Pontos: ${rr.score}</div>
-      </div>
-      <div class="rr-etapa-badge">Etapa 1 · Associar Características</div>
-      <div class="rota-wrap">
-        <svg class="rota-svg" viewBox="0 0 420 90" id="praticaRota"></svg>
-      </div>
-      <div class="rr-card">
-        <div class="rr-caracteristica">${carac.texto}</div>
-        <div class="rr-regioes">
-          ${REGIOES.map(r=>{
-            let cls='rr-regiao-btn';
-            const marcado = f && f.v===r.id;
-            if(marcado) cls += f.ok ? ' ok' : ' err';
-            else if(f && f.ok===false && r.id===carac.regiao) cls += ' ok';
-            return `<button class="${cls}" onclick="responderCaracteristica('${r.id}')" ${f?'disabled':''}>${r.nome}</button>`;
-          }).join('')}
-        </div>
-      </div>
-      <div class="rr-progresso">
-        ${REGIOES.map(r=>`
-          <div class="rr-progresso-col">
-            <div class="rr-progresso-titulo">${r.nome}</div>
-            <div class="rr-progresso-chips">${rr.progresso[r.id].map(ok=>`<span class="rr-mini-dot ${ok?'ok':'err'}"></span>`).join('')}</div>
-          </div>`).join('')}
-      </div>
-      <div id="rrFb"></div>`;
-    renderRota('praticaRota', carac.regiao);
+  if(sc.finalizado){
+    const max=ORDENS.length*PTS_ACERTO;
+    w.innerHTML=`<div class="sc-rel">
+      <div style="font-size:40px;line-height:1">🛢️</div>
+      <h3 style="margin:.4rem 0">Turno encerrado</h3>
+      <div class="sc-rel-n">${practiceScore}<span style="font-size:20px;color:var(--txt3)">/${max}</span></div>
+      <p style="margin-top:.6rem">${sc.acertos} de ${ORDENS.length} ordens de bombeamento cumpridas</p>
+      <button class="btn" style="margin-top:1.2rem" onclick="reiniciarPratica()">↻ Novo turno</button>
+    </div>`;
     return;
   }
 
-  // Etapa 2 — síntese por região
-  const sintese = SINTESES[rr.ordemSintese[rr.idxSintese]];
-  const f=rr.flash;
-  const nomeRegiao = REGIOES.find(r=>r.id===sintese.regiao).nome;
-  document.getElementById('rrWrapOuter').innerHTML=`
-    <div class="rr-hud">
-      <div class="rr-chip">Região ${rr.idxSintese+1}/${SINTESES.length}</div>
-      <div class="rr-chip">Pontos: ${rr.score}</div>
+  const o=ordemAtual(), rev=sc.revelar, orc=orcamento(), ab=abertas();
+  w.innerHTML=`
+    <div class="sc-hud">
+      <div class="sc-chip">🛢️ Ordem <b>${sc.cur+1}</b>/${ORDENS.length}</div>
+      <div class="sc-chip ${ab>=orc?'alerta':''}">Válvulas <b>${ab}/${orc}</b></div>
+      <div class="sc-chip">Pontos <b>${practiceScore}</b></div>
     </div>
-    <div class="rr-etapa-badge">Etapa 2 · Síntese Regional</div>
-    <div class="rota-wrap">
-      <svg class="rota-svg" viewBox="0 0 420 90" id="praticaRota2"></svg>
+
+    <div class="sc-ask">
+      <span class="sc-ask-l">▸ ABRA AS VÁLVULAS DA ROTA MAIS CURTA</span>
+      <span class="sc-ask-q">Leve o ${o.rec} de <b>${noPorId(o.orig).nome}</b> até <b>${noPorId(o.dest).nome}</b>${
+        o.bloq.length?` — <b>sem passar por ${o.bloq.map(b=>noPorId(b).nome).join(' nem ')}</b>`:''}.</span>
+      <span class="sc-ask-s">${o.ctx} Você tem <b>${orc} válvulas</b>, exatamente o número da rota mais curta possível.</span>
     </div>
-    <div class="rr-card">
-      <div class="rr-sintese-titulo">📍 ${nomeRegiao}</div>
-      <div class="rr-caracteristica" style="text-align:left">${sintese.pergunta}</div>
-      <div class="q-opts" style="margin-top:1rem">
-        ${rr.opcoesSintese.map(op=>{
-          let c='q-opt';
-          const marcado = f && f.v===op;
-          if(marcado) c += f.ok ? ' ok' : ' err';
-          else if(f && f.ok===false && op===sintese.correta) c += ' ok';
-          return `<button class="${c}" onclick="responderSintese('${encodeURIComponent(op)}')" ${f?'disabled':''}>${op}</button>`;
-        }).join('')}
+
+    <div class="sc-box">${redeSvg()}
+      <div class="sc-leg">
+        <span class="sc-lg"><i style="background:#e8a020"></i>⛽ origem</span>
+        <span class="sc-lg"><i style="background:#3f8fd0"></i>🏭 destino</span>
+        <span class="sc-lg"><i style="background:#6b5a3a"></i>estreito</span>
+        <span class="sc-lg"><i style="background:#7a2b2b"></i>✕ bloqueado</span>
+        <span class="sc-lg"><i style="background:#5ee0b0"></i>válvula aberta</span>
       </div>
     </div>
-    <div id="rrFb"></div>`;
-  renderRota('praticaRota2', sintese.regiao);
+
+    ${rev?'':`<div class="sc-barra">
+      <button class="sc-btn" onclick="fecharTudo()" ${ab?'':'disabled'}>↺ Fechar tudo</button>
+      <button class="sc-btn pri" onclick="bombear()" ${ab<orc?'disabled':''}>
+        ${ab<orc?`Faltam ${orc-ab} válvulas`:'🛢️ Bombear'}</button>
+    </div>`}
+
+    ${rev?caixaFeedback(rev):''}`;
 }
 
-/* Etapa 1 — associar a característica à região correta. */
-function responderCaracteristica(regiaoId){
-  if(!rr || rr.finalizado) return;
-  if(!farmePodeResponder()) return;
-  const carac = CARACTERISTICAS[rr.ordemCarac[rr.idxCarac]];
-  const certo = regiaoId===carac.regiao;
-
-  if(certo){ rr.acertosE1++; rr.score+=PTS_CERTO_E1; sfxCorrect(); }
-  else { rr.errosE1++; rr.score=Math.max(0,rr.score-PTS_ERRO_E1); sfxWrong(); }
-
-  rr.progresso[regiaoId].push(certo);
-
-  rr.flash={v:regiaoId, ok:certo};
-  renderRotaRecursos();
-
-  const nomeCorreto = REGIOES.find(r=>r.id===carac.regiao).nome;
-  const fbTxt = certo ? `Correto! Essa característica pertence a ${nomeCorreto}.` : `Não foi dessa vez. Essa característica pertence a ${nomeCorreto}.`;
-  document.getElementById('rrFb').innerHTML=`<div class="rr-fb ${certo?'ok':'err'}">${fbTxt}</div>`;
-
-  const isLast = rr.idxCarac>=CARACTERISTICAS.length-1;
-
-  setTimeout(()=>{
-    rr.flash=null;
-    if(isLast){
-      rr.etapa=2;
-      rr.idxSintese=0;
-      rr.opcoesSintese=montarOpcoesSintese();
-      sfxWin();
-      renderRotaRecursos();
-    } else {
-      rr.idxCarac++;
-      renderRotaRecursos();
-    }
-    farmeLiberar();
-  }, 950);
+function caixaFeedback(rev){
+  const o=rev.o;
+  return `<div class="sc-fb ${rev.ok?'ok':'err'}">
+    <div class="sc-fb-t">${rev.ok?'✅ Recurso entregue!':'❌ O fluxo não chegou ao destino'}</div>
+    <div class="sc-fb-l">${rev.ok
+      ? `A rota ficou contínua de ${noPorId(o.orig).nome} até ${noPorId(o.dest).nome}, usando as ${rev.orc} válvulas disponíveis.`
+      : `Com as válvulas que você abriu, o recurso não completa o caminho. Uma rota só serve se estiver <b>inteira</b> — um trecho fechado no meio e nada passa.`}</div>
+    <div class="sc-fb-l">${o.porque}</div>
+    <button class="sc-fb-btn" onclick="avancarOrdem()">${sc.cur>=ORDENS.length-1?'Ver resultado do turno →':'Entendi, próxima ordem →'}</button>
+  </div>`;
 }
 
-/* Etapa 2 — responder a pergunta de síntese da região atual. */
-function responderSintese(opEncoded){
-  if(!rr || rr.finalizado) return;
-  if(!farmePodeResponder()) return;
-  const op = decodeURIComponent(opEncoded);
-  const sintese = SINTESES[rr.ordemSintese[rr.idxSintese]];
-  const certo = op===sintese.correta;
-
-  if(certo){ rr.acertosE2++; rr.score+=PTS_CERTO_E2; sfxCorrect(); }
-  else { rr.errosE2++; rr.score=Math.max(0,rr.score-PTS_ERRO_E2); sfxWrong(); }
-
-  rr.flash={v:op, ok:certo};
-  renderRotaRecursos();
-
-  const fbTxt = certo ? 'Correto! Você entendeu bem a estratégia dessa região.' : 'Não foi dessa vez. A resposta correta está destacada acima.';
-  document.getElementById('rrFb').innerHTML=`<div class="rr-fb ${certo?'ok':'err'}">${fbTxt}</div>`;
-
-  const isLast = rr.idxSintese>=SINTESES.length-1;
-
-  setTimeout(()=>{
-    rr.flash=null;
-    if(isLast){
-      finalizarRotaRecursos();
-    } else {
-      rr.idxSintese++;
-      rr.opcoesSintese=montarOpcoesSintese();
-      sfxWin();
-      renderRotaRecursos();
-    }
-    farmeLiberar();
-  }, 1150);
-}
-
-/* Fecha a prática: calcula a pontuação PRIMEIRO, desenha o relatório depois. */
-function finalizarRotaRecursos(){
-  rr.finalizado=true;
-  practiceScore=rr.score;
-  sfxWin();
-  enviarPontuacaoTotal();
-  renderRelatorioRota();
-}
-
-function renderRelatorioRota(){
-  const totalAcertos = rr.acertosE1 + rr.acertosE2;
-  const totalErros = rr.errosE1 + rr.errosE2;
-  const total = CARACTERISTICAS.length + SINTESES.length;
-  document.getElementById('rrWrapOuter').innerHTML=`
-    <div class="rr-report">
-      <h3>🛤️ Rota concluída!</h3>
-      <p>Você acertou <strong>${totalAcertos}/${total}</strong> respostas entre características regionais e perguntas de síntese.</p>
-      <div style="max-width:380px;margin:1rem auto;display:flex;flex-direction:column;gap:6px">
-        <div class="score-line"><div>Características associadas</div><div class="sv">${rr.acertosE1}/${CARACTERISTICAS.length}</div></div>
-        <div class="score-line"><div>Sínteses regionais</div><div class="sv">${rr.acertosE2}/${SINTESES.length}</div></div>
-        <div class="score-line"><div>Erros</div><div class="sv">${totalErros}</div></div>
-        <div class="score-line total"><div><strong>Total da Prática</strong></div><div class="sv">${practiceScore} pts</div></div>
-      </div>
-      <button class="btn btn-p" onclick="reiniciarRotaRecursos()">🔁 Jogar novamente</button>
-    </div>`;
-}
-
-function reiniciarRotaRecursos(){
-  sfxClick();
-  comecarRotaRecursos();
-}
-
-/* ═══════════════════════ PONTUAÇÃO COMBINADA → FARME ═══════════════════════ */
-let practiceScore=0;
 function enviarPontuacaoTotal(){
   const total=(quizScore*100)+practiceScore;
-  if(window.enviarScoreFarme){
-    window.enviarScoreFarme(total, {
-      corrects: quizScore,
-      totals: QRAW.length
-    });
-  }
+  if(window.enviarScoreFarme){ window.enviarScoreFarme(total,{corrects:quizScore,totals:QRAW.length}); }
 }
-
 renderQ();
-initRotaRecursos();
-renderRota('tutorialRota', null);
+resetSala();
 </script>
 
 <script>
 /* ===== KIT FARME AURA — Integração com iframe ===== */
 (function(){
   const dentroDoFarme = window.parent && window.parent !== window;
-
   window.enviarScoreFarme = function(pontos, extra){
     extra = extra || {};
-    const payload = {
-      tipo: 'FARME_ATIVIDADE_SCORE',
-      pontos: Math.max(0, Math.round(pontos || 0)),
-      corrects: extra.corrects || null,
-      totals: extra.totals || null,
-      atividade: document.title || 'Atividade',
-      timestamp: Date.now()
-    };
-    if(dentroDoFarme){
-      window.parent.postMessage(payload, '*');
-    }
+    const payload = { tipo:'FARME_ATIVIDADE_SCORE', pontos:Math.max(0,Math.round(pontos||0)),
+      corrects:extra.corrects||null, totals:extra.totals||null,
+      atividade:document.title||'Atividade', timestamp:Date.now() };
+    if(dentroDoFarme){ window.parent.postMessage(payload,'*'); }
   };
-
-  if(dentroDoFarme){
-    window.parent.postMessage({ tipo: 'FARME_ATIVIDADE_PRONTA', atividade: document.title }, '*');
-  }
+  if(dentroDoFarme){ window.parent.postMessage({tipo:'FARME_ATIVIDADE_PRONTA',atividade:document.title},'*'); }
 })();
 /* ===== FIM DO KIT FARME ===== */
 </script>
